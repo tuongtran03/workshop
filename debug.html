@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Debug Navigation</title>
+</head>
+<body>
+    <h1>Debug Menu Structure</h1>
+    <h2>All VI Sections:</h2>
+    <ul>
+    {{ range .Site.Home.Sections.ByWeight }}
+        {{ if eq .Lang "vi" }}
+        <li>{{ .Title }} - Weight: {{ .Weight }} - Path: {{ .RelPermalink }}</li>
+        {{ end }}
+    {{ end }}
+    </ul>
+    
+    <h2>All EN Sections:</h2>
+    <ul>
+    {{ range .Site.Home.Sections.ByWeight }}
+        {{ if eq .Lang "en" }}
+        <li>{{ .Title }} - Weight: {{ .Weight }} - Path: {{ .RelPermalink }}</li>
+        {{ end }}
+    {{ end }}
+    </ul>
+</body>
+</html>

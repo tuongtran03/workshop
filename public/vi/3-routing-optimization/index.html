@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="vi" class="js csstransforms3d">
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="Hugo 0.147.9">
+    <meta name="description" content="">
+<meta name="author" content="journeyoftheaverageguy@gmail.com">
+
+    <link rel="icon" href="/images/favicon.png" type="image/png">
+
+    <title>Tối ưu hóa Routing và Transit Gateway :: AWS VPC Workshop - Tối ưu hóa Network và Quản lý Chi phí</title>
+
+    
+    <link href="/css/nucleus.css?1754747809" rel="stylesheet">
+    <link href="/css/fontawesome-all.min.css?1754747809" rel="stylesheet">
+    <link href="/css/hybrid.css?1754747809" rel="stylesheet">
+    <link href="/css/featherlight.min.css?1754747809" rel="stylesheet">
+    <link href="/css/perfect-scrollbar.min.css?1754747809" rel="stylesheet">
+    <link href="/css/auto-complete.css?1754747809" rel="stylesheet">
+    <link href="/css/atom-one-dark-reasonable.css?1754747809" rel="stylesheet">
+    <link href="/css/theme.css?1754747809" rel="stylesheet">
+    <link href="/css/hugo-theme.css?1754747809" rel="stylesheet">
+    
+    <link href="/css/theme-workshop.css?1754747809" rel="stylesheet">
+    
+    
+
+    <script src="/js/jquery-3.3.1.min.js?1754747809"></script>
+
+    <style>
+      :root #header + #content > #left > #rlblock_left{
+          display:none !important;
+      }
+      
+    </style>
+    
+  </head>
+  <body class="" data-url="/vi/3-routing-optimization/">
+    <nav id="sidebar" class="showVisitedLinks">
+
+
+
+  <div id="header-wrapper">
+    <div id="header">
+      <a id="logo" href="/">
+
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 30" width="30%"><defs><style>.cls-1{fill:#fff;}.cls-2{fill:#f90;fill-rule:evenodd;}</style></defs><title>AWS-Logo_White-Color</title><path class="cls-1" d="M14.09,10.85a4.7,4.7,0,0,0,.19,1.48,7.73,7.73,0,0,0,.54,1.19.77.77,0,0,1,.12.38.64.64,0,0,1-.32.49l-1,.7a.83.83,0,0,1-.44.15.69.69,0,0,1-.49-.23,3.8,3.8,0,0,1-.6-.77q-.25-.42-.51-1a6.14,6.14,0,0,1-4.89,2.3,4.54,4.54,0,0,1-3.32-1.19,4.27,4.27,0,0,1-1.22-3.2A4.28,4.28,0,0,1,3.61,7.75,6.06,6.06,0,0,1,7.69,6.46a12.47,12.47,0,0,1,1.76.13q.92.13,1.91.36V5.73a3.65,3.65,0,0,0-.79-2.66A3.81,3.81,0,0,0,7.86,2.3a7.71,7.71,0,0,0-1.79.22,12.78,12.78,0,0,0-1.79.57,4.55,4.55,0,0,1-.58.22l-.26,0q-.35,0-.35-.52V2a1.09,1.09,0,0,1,.12-.58,1.2,1.2,0,0,1,.47-.35A10.88,10.88,0,0,1,5.77.32,10.19,10.19,0,0,1,8.36,0a6,6,0,0,1,4.35,1.35,5.49,5.49,0,0,1,1.38,4.09ZM7.34,13.38a5.36,5.36,0,0,0,1.72-.31A3.63,3.63,0,0,0,10.63,12,2.62,2.62,0,0,0,11.19,11a5.63,5.63,0,0,0,.16-1.44v-.7a14.35,14.35,0,0,0-1.53-.28,12.37,12.37,0,0,0-1.56-.1,3.84,3.84,0,0,0-2.47.67A2.34,2.34,0,0,0,5,11a2.35,2.35,0,0,0,.61,1.76A2.4,2.4,0,0,0,7.34,13.38Zm13.35,1.8a1,1,0,0,1-.64-.16,1.3,1.3,0,0,1-.35-.65L15.81,1.51a3,3,0,0,1-.15-.67.36.36,0,0,1,.41-.41H17.7a1,1,0,0,1,.65.16,1.4,1.4,0,0,1,.33.65l2.79,11,2.59-11A1.17,1.17,0,0,1,24.39.6a1.1,1.1,0,0,1,.67-.16H26.4a1.1,1.1,0,0,1,.67.16,1.17,1.17,0,0,1,.32.65L30,12.39,32.88,1.25A1.39,1.39,0,0,1,33.22.6a1,1,0,0,1,.65-.16h1.54a.36.36,0,0,1,.41.41,1.36,1.36,0,0,1,0,.26,3.64,3.64,0,0,1-.12.41l-4,12.86a1.3,1.3,0,0,1-.35.65,1,1,0,0,1-.64.16H29.25a1,1,0,0,1-.67-.17,1.26,1.26,0,0,1-.32-.67L25.67,3.64,23.11,14.34a1.26,1.26,0,0,1-.32.67,1,1,0,0,1-.67.17Zm21.36.44a11.28,11.28,0,0,1-2.56-.29,7.44,7.44,0,0,1-1.92-.67,1,1,0,0,1-.61-.93v-.84q0-.52.38-.52a.9.9,0,0,1,.31.06l.42.17a8.77,8.77,0,0,0,1.83.58,9.78,9.78,0,0,0,2,.2,4.48,4.48,0,0,0,2.43-.55,1.76,1.76,0,0,0,.86-1.57,1.61,1.61,0,0,0-.45-1.16A4.29,4.29,0,0,0,43,9.22l-2.41-.76A5.15,5.15,0,0,1,38,6.78a3.94,3.94,0,0,1-.83-2.41,3.7,3.7,0,0,1,.45-1.85,4.47,4.47,0,0,1,1.19-1.37A5.27,5.27,0,0,1,40.51.29,7.4,7.4,0,0,1,42.6,0a8.87,8.87,0,0,1,1.12.07q.57.07,1.08.19t.95.26a4.27,4.27,0,0,1,.7.29,1.59,1.59,0,0,1,.49.41.94.94,0,0,1,.15.55v.79q0,.52-.38.52a1.76,1.76,0,0,1-.64-.2,7.74,7.74,0,0,0-3.2-.64,4.37,4.37,0,0,0-2.21.47,1.6,1.6,0,0,0-.79,1.48,1.58,1.58,0,0,0,.49,1.18,4.94,4.94,0,0,0,1.83.92L44.55,7a5.08,5.08,0,0,1,2.57,1.6A3.76,3.76,0,0,1,47.9,11a4.21,4.21,0,0,1-.44,1.93,4.4,4.4,0,0,1-1.21,1.47,5.43,5.43,0,0,1-1.85.93A8.25,8.25,0,0,1,42.05,15.62Z"></path><path class="cls-2" d="M45.19,23.81C39.72,27.85,31.78,30,25,30A36.64,36.64,0,0,1,.22,20.57c-.51-.46-.06-1.09.56-.74A49.78,49.78,0,0,0,25.53,26.4,49.23,49.23,0,0,0,44.4,22.53C45.32,22.14,46.1,23.14,45.19,23.81Z"></path><path class="cls-2" d="M47.47,21.21c-.7-.9-4.63-.42-6.39-.21-.53.06-.62-.4-.14-.74,3.13-2.2,8.27-1.57,8.86-.83s-.16,5.89-3.09,8.35c-.45.38-.88.18-.68-.32C46.69,25.8,48.17,22.11,47.47,21.21Z"></path></svg>
+
+</a>
+
+    </div>
+    
+        <div class="searchbox">
+    <label for="search-by"><i class="fas fa-search"></i></label>
+    <input data-search-input id="search-by" type="search" placeholder="Search...">
+    <span data-search-clear=""><i class="fas fa-times"></i></span>
+</div>
+
+
+
+    
+
+<script type="text/javascript" src="/js/lunr.min.js?1754747809"></script>
+<script type="text/javascript" src="/js/auto-complete.js?1754747809"></script>
+<script type="text/javascript">
+    var baseurl = "\/\/localhost:1313\/\/vi";
+</script>
+<script type="text/javascript" src="/js/search.js?1754747809"></script>
+
+    
+  </div>
+
+    <div class="highlightable">
+    <ul class="topics">
+
+        
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/1-vpc-setup/" title="Thiết lập và Cấu hình VPC" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/vi/1-vpc-setup/">
+           <b> 1. </b> Thiết lập và Cấu hình VPC
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/2-flow-logs/" title="VPC Flow Logs và CloudWatch Monitoring" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/vi/2-flow-logs/">
+           <b> 2. </b> VPC Flow Logs và CloudWatch Monitoring
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/3-routing-optimization/" title="Tối ưu hóa Routing và Transit Gateway" class="dd-item 
+        
+        active
+        
+        ">
+      <a href="/vi/3-routing-optimization/">
+           <b> 3. </b> Tối ưu hóa Routing và Transit Gateway
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/4-bandwidth-monitoring/" title="Giám sát Băng thông và Tối ưu hóa Hiệu suất" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/vi/4-bandwidth-monitoring/">
+           <b> 4. </b> Giám sát Băng thông và Tối ưu hóa Hiệu suất
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/5-cost-modeling/" title="Mô hình hóa Chi phí và Tự động hóa Tối ưu hóa" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/vi/5-cost-modeling/">
+           <b> 5. </b> Mô hình hóa Chi phí và Tự động hóa Tối ưu hóa
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/6-summary/" title="Tóm tắt Workshop" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/vi/6-summary/">
+           <b> 6. </b> Tóm tắt Workshop
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/7-clean-up/" title="Dọn dẹp Tài nguyên" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/vi/7-clean-up/">
+           <b> 7. </b> Dọn dẹp Tài nguyên
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
+         
+    </ul>
+
+    
+    
+      <section id="shortcuts">
+        <h3>More</h3>
+        <ul>
+          
+              <li> 
+                  <a class="padding" href="http://awsstudygroup.com"><i class='fab fa-aws'></i> AWS Study Group - Blog</a>
+              </li>
+          
+              <li> 
+                  <a class="padding" href="https://www.facebook.com/groups/awsstudygroupfcj"><i class='fab fa-facebook'></i> AWS Study Group - Nhóm FB</a>
+              </li>
+          
+        </ul>
+      </section>
+    
+
+    
+    <section id="prefooter">
+      <hr/>
+      <ul>
+      
+        <li>
+          <a class="padding">
+            <i class="fas fa-language fa-fw"></i>
+          <div class="select-style">
+            <select id="select-language" onchange="location = this.value;">
+          
+          
+          
+              
+              
+                  
+                    
+                    
+                      <option id="en" value="//localhost:1313/3-routing-optimization/">English</option>
+                    
+                  
+              
+                  
+              
+          
+              
+              
+                  
+              
+                  
+                    
+                    
+                      <option id="vi" value="//localhost:1313/vi/3-routing-optimization/" selected>Tiếng Việt</option>
+                    
+                  
+              
+          
+        </select>
+        <svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+          width="255px" height="255px" viewBox="0 0 255 255" style="enable-background:new 0 0 255 255;" xml:space="preserve">
+          <g>
+            <g id="arrow-drop-down">
+              <polygon points="0,63.75 127.5,191.25 255,63.75 		" />
+            </g>
+          </g>
+        </svg>
+        </div>
+        </a>
+        </li>
+      
+      
+      
+        <li><a class="padding" href="#" data-clear-history-toggle=""><i class="fas fa-history fa-fw"></i> Clear History</a></li>
+      
+      </ul>
+    </section>
+    
+    <section id="footer">
+      <left>
+    
+     <b> Workshop</b> <br>
+    <img src="https://hitwebcounter.com/counter/counter.php?page=7830891&style=0038&nbdigits=9&type=page&initCount=0" title="Migrate" Alt="web counter"   border="0" /></a>  <br>
+     <b> <a href="https://cloudjourney.awsstudygroup.com/">Cloud Journey</a></b> <br>
+    <img src="https://hitwebcounter.com/counter/counter.php?page=7830807&style=0038&nbdigits=9&type=page&initCount=0" title="Total CLoud Journey" Alt="web counter"   border="0"   />
+     
+</left>
+<left>
+    <br>
+    <br>
+        <b> Last Updated </b> <br>
+        <i><font color=orange>26-11-2023</font></i>
+    </left>
+    <left>
+        <br>
+        <br>
+            <b> Team </b> <br>
+           
+            <i>
+                <a href="https://www.linkedin.com/in/jotaguy"  style="color:orange">Gia Hưng</a>
+        </i>
+        </left>
+
+<script async defer src="https://buttons.github.io/buttons.js"></script>
+
+    </section>
+  </div>
+</nav>
+
+
+
+
+        <section id="body">
+        <div id="overlay"></div>
+        <div class="padding highlightable">
+              
+              <div>
+                <div id="top-bar">
+                
+                
+                <div id="breadcrumbs" itemscope="" itemtype="http://data-vocabulary.org/Breadcrumb">
+                    <span id="sidebar-toggle-span">
+                        <a href="#" id="sidebar-toggle" data-sidebar-toggle="">
+                          <i class="fas fa-bars"></i>
+                        </a>
+                    </span>
+                  
+                  <span id="toc-menu"><i class="fas fa-list-alt"></i></span>
+                  
+                  <span class="links">
+                 
+                 
+                    
+          
+          
+            
+            
+          
+          
+            <a href='/vi/'>AWS VPC Workshop - Tối ưu hóa Network và Quản lý Chi phí</a> > Tối ưu hóa Routing và Transit Gateway
+          
+        
+          
+        
+                 
+                  </span>
+                </div>
+                
+                    <div class="progress">
+    <div class="wrapper">
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#tối-ưu-hóa-routing-và-transit-gateway">Tối ưu hóa Routing và Transit Gateway</a>
+      <ul>
+        <li><a href="#mục-tiêu-học-tập">Mục tiêu học tập</a></li>
+        <li><a href="#tổng-quan-kiến-trúc-transit-gateway">Tổng quan Kiến trúc Transit Gateway</a></li>
+        <li><a href="#điều-kiện-tiên-quyết">Điều kiện tiên quyết</a></li>
+        <li><a href="#thời-gian-hoàn-thành">Thời gian hoàn thành</a></li>
+        <li><a href="#bước-1-tạo-additional-vpc-để-demonstrate-multi-vpc-routing">Bước 1: Tạo Additional VPC để Demonstrate Multi-VPC Routing</a></li>
+        <li><a href="#bước-2-tạo-và-cấu-hình-transit-gateway">Bước 2: Tạo và Cấu hình Transit Gateway</a></li>
+        <li><a href="#bước-3-attach-vpcs-đến-transit-gateway">Bước 3: Attach VPCs đến Transit Gateway</a></li>
+        <li><a href="#bước-4-tạo-custom-route-tables">Bước 4: Tạo Custom Route Tables</a></li>
+        <li><a href="#bước-5-configure-route-table-associations">Bước 5: Configure Route Table Associations</a></li>
+        <li><a href="#bước-6-configure-route-propagation">Bước 6: Configure Route Propagation</a></li>
+        <li><a href="#bước-7-tạo-static-routes-cho-advanced-routing">Bước 7: Tạo Static Routes cho Advanced Routing</a></li>
+        <li><a href="#bước-8-optimize-vpc-route-tables">Bước 8: Optimize VPC Route Tables</a></li>
+        <li><a href="#bước-9-deploy-test-infrastructure">Bước 9: Deploy Test Infrastructure</a></li>
+        <li><a href="#bước-10-advanced-routing-optimization">Bước 10: Advanced Routing Optimization</a></li>
+        <li><a href="#bước-11-implement-high-availability-routing">Bước 11: Implement High Availability Routing</a></li>
+        <li><a href="#bước-12-performance-monitoring-và-tuning">Bước 12: Performance Monitoring và Tuning</a></li>
+        <li><a href="#-checkpoint">📋 Checkpoint</a></li>
+        <li><a href="#kiến-trúc-routing-hoàn-thành">Kiến trúc Routing Hoàn thành</a></li>
+        <li><a href="#performance-benefits">Performance Benefits</a></li>
+        <li><a href="#troubleshooting">Troubleshooting</a></li>
+        <li><a href="#best-practices-implemented">Best Practices Implemented</a></li>
+        <li><a href="#bước-tiếp-theo">Bước tiếp theo</a></li>
+        <li><a href="#tài-liệu-tham-khảo">Tài liệu tham khảo</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+    </div>
+</div>
+
+                
+              </div>
+            </div>
+            
+        <div id="head-tags">
+        
+        </div>
+        
+        <div id="body-inner">
+          
+            <h1>
+              
+              Tối ưu hóa Routing và Transit Gateway
+            </h1>
+          
+
+        
+
+
+
+	<h2 id="tối-ưu-hóa-routing-và-transit-gateway">Tối ưu hóa Routing và Transit Gateway</h2>
+<p>Trong module này, bạn sẽ triển khai kiến trúc routing nâng cao với AWS Transit Gateway để tối ưu hóa hiệu suất mạng, giảm độ trễ và cải thiện khả năng mở rộng. Chúng ta sẽ tạo hệ thống routing thông minh với load balancing và failover tự động.</p>
+<h3 id="mục-tiêu-học-tập">Mục tiêu học tập</h3>
+<p>Khi kết thúc module này, bạn sẽ có thể:</p>
+<ul>
+<li>Triển khai AWS Transit Gateway với cấu hình tối ưu</li>
+<li>Thiết lập routing policies và route propagation</li>
+<li>Tối ưu hóa inter-VPC communication</li>
+<li>Tạo Multi-AZ routing với high availability</li>
+<li>Triển khai traffic segmentation và security policies</li>
+<li>Monitoring và troubleshooting routing issues</li>
+</ul>
+<h3 id="tổng-quan-kiến-trúc-transit-gateway">Tổng quan Kiến trúc Transit Gateway</h3>
+<p>Chúng ta sẽ tạo hub-and-spoke architecture với intelligent routing:</p>
+<p><strong>Các thành phần chúng ta sẽ triển khai:</strong></p>
+<ul>
+<li><strong>Transit Gateway</strong>: Central routing hub</li>
+<li><strong>Route Tables</strong>: Segmented routing policies</li>
+<li><strong>VPC Attachments</strong>: Optimized VPC connections</li>
+<li><strong>VPN Connections</strong>: Hybrid cloud connectivity</li>
+<li><strong>Direct Connect Gateway</strong>: Dedicated network connections</li>
+<li><strong>Peering Connections</strong>: Cross-region connectivity</li>
+</ul>
+<h3 id="điều-kiện-tiên-quyết">Điều kiện tiên quyết</h3>
+<ul>
+<li>Hoàn thành Module 1-2</li>
+<li>VPC với Flow Logs monitoring</li>
+<li>Multiple VPCs hoặc khả năng tạo additional VPCs</li>
+<li>Hiểu biết về IP routing và BGP basics</li>
+</ul>
+<h3 id="thời-gian-hoàn-thành">Thời gian hoàn thành</h3>
+<p><strong>Thời gian ước tính:</strong> 40-50 phút</p>
+<hr>
+<h3 id="bước-1-tạo-additional-vpc-để-demonstrate-multi-vpc-routing">Bước 1: Tạo Additional VPC để Demonstrate Multi-VPC Routing</h3>
+<ol>
+<li>
+<p><strong>Tạo Second VPC</strong></p>
+<ul>
+<li>Navigate đến VPC Console</li>
+<li><strong>Create VPC</strong> → <strong>VPC only</strong></li>
+<li><strong>Name tag</strong>: <code>Workshop-VPC-2</code></li>
+<li><strong>IPv4 CIDR</strong>: <code>10.1.0.0/16</code></li>
+<li><strong>Create VPC</strong></li>
+</ul>
+</li>
+<li>
+<p><strong>Tạo Subnets cho VPC-2</strong></p>
+<ul>
+<li><strong>Public Subnet</strong>: <code>10.1.1.0/24</code> trong AZ-a</li>
+<li><strong>Private Subnet</strong>: <code>10.1.11.0/24</code> trong AZ-a</li>
+<li>Tạo Internet Gateway và attach</li>
+<li>Configure route tables tương tự Module 1</li>
+</ul>
+</li>
+<li>
+<p><strong>Tạo Third VPC (Optional)</strong></p>
+<ul>
+<li><strong>Name</strong>: <code>Workshop-Shared-Services</code></li>
+<li><strong>CIDR</strong>: <code>10.2.0.0/16</code></li>
+<li><strong>Purpose</strong>: Shared services như DNS, monitoring</li>
+<li>Single AZ setup cho demo</li>
+</ul>
+</li>
+</ol>
+<h3 id="bước-2-tạo-và-cấu-hình-transit-gateway">Bước 2: Tạo và Cấu hình Transit Gateway</h3>
+<ol>
+<li>
+<p><strong>Tạo Transit Gateway</strong></p>
+<ul>
+<li>Navigate đến VPC Console → <strong>Transit Gateways</strong></li>
+<li><strong>Create Transit Gateway</strong></li>
+<li><strong>Name tag</strong>: <code>Workshop-TGW</code></li>
+<li><strong>Description</strong>: Central routing hub cho workshop</li>
+<li><strong>Amazon side ASN</strong>: 64512 (hoặc unique ASN)</li>
+</ul>
+</li>
+<li>
+<p><strong>Advanced Configuration</strong></p>
+<ul>
+<li><strong>Auto accept shared attachments</strong>: Enable</li>
+<li><strong>Default route table association</strong>: Enable</li>
+<li><strong>Default route table propagation</strong>: Enable</li>
+<li><strong>DNS support</strong>: Enable</li>
+<li><strong>Multicast support</strong>: Disable (unless needed)</li>
+</ul>
+</li>
+<li>
+<p><strong>Verify Transit Gateway Creation</strong></p>
+<ul>
+<li>Wait for status to become &ldquo;Available&rdquo;</li>
+<li>Note Transit Gateway ID for future reference</li>
+</ul>
+</li>
+</ol>
+<h3 id="bước-3-attach-vpcs-đến-transit-gateway">Bước 3: Attach VPCs đến Transit Gateway</h3>
+<ol>
+<li>
+<p><strong>Attach Workshop-VPC (Original)</strong></p>
+<ul>
+<li><strong>Transit Gateway Attachments</strong> → <strong>Create attachment</strong></li>
+<li><strong>Name tag</strong>: <code>Workshop-VPC-Attachment</code></li>
+<li><strong>Transit Gateway ID</strong>: Select Workshop-TGW</li>
+<li><strong>Attachment type</strong>: VPC</li>
+<li><strong>VPC ID</strong>: Workshop-VPC</li>
+<li><strong>Subnet IDs</strong>: Chọn 1 private subnet từ mỗi AZ</li>
+</ul>
+</li>
+<li>
+<p><strong>Attach Workshop-VPC-2</strong></p>
+<ul>
+<li>Similar process</li>
+<li><strong>Name</strong>: <code>Workshop-VPC-2-Attachment</code></li>
+<li><strong>Subnets</strong>: Private subnets from VPC-2</li>
+</ul>
+</li>
+<li>
+<p><strong>Attach Shared Services VPC</strong></p>
+<ul>
+<li><strong>Name</strong>: <code>Shared-Services-Attachment</code></li>
+<li>Configure tương tự</li>
+</ul>
+</li>
+</ol>
+<h3 id="bước-4-tạo-custom-route-tables">Bước 4: Tạo Custom Route Tables</h3>
+<ol>
+<li>
+<p><strong>Tạo Production Route Table</strong></p>
+<ul>
+<li><strong>Transit Gateway Route Tables</strong> → <strong>Create route table</strong></li>
+<li><strong>Name</strong>: <code>Production-RT</code></li>
+<li><strong>Description</strong>: Route table cho production workloads</li>
+</ul>
+</li>
+<li>
+<p><strong>Tạo Development Route Table</strong></p>
+<ul>
+<li><strong>Name</strong>: <code>Development-RT</code></li>
+<li><strong>Purpose</strong>: Isolated routing cho development</li>
+</ul>
+</li>
+<li>
+<p><strong>Tạo Shared Services Route Table</strong></p>
+<ul>
+<li><strong>Name</strong>: <code>Shared-Services-RT</code></li>
+<li><strong>Purpose</strong>: Central services accessible by all</li>
+</ul>
+</li>
+</ol>
+<h3 id="bước-5-configure-route-table-associations">Bước 5: Configure Route Table Associations</h3>
+<ol>
+<li>
+<p><strong>Associate Production RT</strong></p>
+<ul>
+<li>Select <code>Production-RT</code></li>
+<li><strong>Associations</strong> tab → <strong>Create association</strong></li>
+<li><strong>Choose attachment</strong>: Workshop-VPC-Attachment</li>
+</ul>
+</li>
+<li>
+<p><strong>Associate Development RT</strong></p>
+<ul>
+<li>Select <code>Development-RT</code></li>
+<li>Associate với Workshop-VPC-2-Attachment</li>
+</ul>
+</li>
+<li>
+<p><strong>Associate Shared Services RT</strong></p>
+<ul>
+<li>Associate với Shared-Services-Attachment</li>
+</ul>
+</li>
+</ol>
+<h3 id="bước-6-configure-route-propagation">Bước 6: Configure Route Propagation</h3>
+<ol>
+<li>
+<p><strong>Production Route Propagation</strong></p>
+<ul>
+<li>Select Production-RT</li>
+<li><strong>Propagations</strong> tab → <strong>Create propagation</strong></li>
+<li><strong>Choose attachments</strong>:
+<ul>
+<li>Shared-Services-Attachment (allow access to shared services)</li>
+<li>Workshop-VPC-Attachment (own routes)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Development Route Propagation</strong></p>
+<ul>
+<li>Similar cho Development-RT</li>
+<li>Enable access to shared services</li>
+<li>Optionally isolate from production</li>
+</ul>
+</li>
+<li>
+<p><strong>Shared Services Route Propagation</strong></p>
+<ul>
+<li>Propagate to tất cả environments</li>
+<li>This allows shared services to reach all VPCs</li>
+</ul>
+</li>
+</ol>
+<h3 id="bước-7-tạo-static-routes-cho-advanced-routing">Bước 7: Tạo Static Routes cho Advanced Routing</h3>
+<ol>
+<li>
+<p><strong>Create Targeted Routes</strong></p>
+<ul>
+<li>Select Production-RT</li>
+<li><strong>Routes</strong> tab → <strong>Create route</strong></li>
+<li><strong>CIDR</strong>: <code>10.2.0.0/16</code> (Shared services)</li>
+<li><strong>Choose attachment</strong>: Shared-Services-Attachment</li>
+</ul>
+</li>
+<li>
+<p><strong>Internet Access Routes</strong></p>
+<ul>
+<li>Để VPCs access internet through NAT Gateway</li>
+<li>Route <code>0.0.0.0/0</code> to appropriate VPC attachment</li>
+</ul>
+</li>
+<li>
+<p><strong>Cross-Environment Communication</strong></p>
+<ul>
+<li>Selective routes giữa Production và Development</li>
+<li>Based on security requirements</li>
+</ul>
+</li>
+</ol>
+<h3 id="bước-8-optimize-vpc-route-tables">Bước 8: Optimize VPC Route Tables</h3>
+<ol>
+<li>
+<p><strong>Update VPC Route Tables để Use Transit Gateway</strong></p>
+<ul>
+<li>Trong mỗi VPC, update private route tables</li>
+<li>Add route cho cross-VPC communication</li>
+<li><strong>Destination</strong>: Other VPC CIDRs</li>
+<li><strong>Target</strong>: Transit Gateway ID</li>
+</ul>
+</li>
+<li>
+<p><strong>Example Route Configuration:</strong></p>
+<pre tabindex="0"><code>Workshop-VPC Private RT:
+- 10.1.0.0/16 → tgw-xxxxxxxxx (to reach VPC-2)
+- 10.2.0.0/16 → tgw-xxxxxxxxx (to reach Shared Services)
+- 0.0.0.0/0 → nat-xxxxxxxxx (internet access)
+</code></pre></li>
+<li>
+<p><strong>Remove VPC Peering Routes</strong> (if any)</p>
+<ul>
+<li>Clean up any existing peering connections</li>
+<li>Transit Gateway provides better scalability</li>
+</ul>
+</li>
+</ol>
+<h3 id="bước-9-deploy-test-infrastructure">Bước 9: Deploy Test Infrastructure</h3>
+<ol>
+<li>
+<p><strong>Launch Test EC2 Instances</strong></p>
+<ul>
+<li>1 instance trong mỗi VPC&rsquo;s private subnet</li>
+<li><strong>AMI</strong>: Amazon Linux 2</li>
+<li><strong>Instance type</strong>: t3.micro</li>
+<li><strong>Security Group</strong>: Allow ICMP và SSH từ VPC CIDRs</li>
+</ul>
+</li>
+<li>
+<p><strong>Configure Security Groups cho Cross-VPC Access</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;SecurityGroupRules&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;IpProtocol&#34;</span>: <span style="color:#e6db74">&#34;icmp&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;CidrIp&#34;</span>: <span style="color:#e6db74">&#34;10.0.0.0/8&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;Description&#34;</span>: <span style="color:#e6db74">&#34;ICMP from RFC1918 networks&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;IpProtocol&#34;</span>: <span style="color:#e6db74">&#34;tcp&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;FromPort&#34;</span>: <span style="color:#ae81ff">22</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;ToPort&#34;</span>: <span style="color:#ae81ff">22</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;CidrIp&#34;</span>: <span style="color:#e6db74">&#34;10.0.0.0/8&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;Description&#34;</span>: <span style="color:#e6db74">&#34;SSH from RFC1918 networks&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>    ]
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div></li>
+<li>
+<p><strong>Test Connectivity</strong></p>
+<ul>
+<li>SSH vào instances</li>
+<li>Test ping between VPCs</li>
+<li>Verify routing paths with traceroute</li>
+</ul>
+</li>
+</ol>
+<h3 id="bước-10-advanced-routing-optimization">Bước 10: Advanced Routing Optimization</h3>
+<ol>
+<li>
+<p><strong>BGP Route Optimization</strong></p>
+<ul>
+<li>Configure AS path prepending cho preferred paths</li>
+<li>Set up route priorities với MED attributes</li>
+<li>Implement route filtering</li>
+</ul>
+</li>
+<li>
+<p><strong>Load Balancing Configuration</strong></p>
+<ul>
+<li>ECMP (Equal Cost Multi-Path) routing</li>
+<li>Configure multiple paths cho redundancy</li>
+<li>Traffic distribution based on bandwidth</li>
+</ul>
+</li>
+<li>
+<p><strong>Implement Route Monitoring</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#f92672">import</span> boto3
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">monitor_transit_gateway_routes</span>():
+</span></span><span style="display:flex;"><span>    ec2 <span style="color:#f92672">=</span> boto3<span style="color:#f92672">.</span>client(<span style="color:#e6db74">&#39;ec2&#39;</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Get Transit Gateway route tables</span>
+</span></span><span style="display:flex;"><span>    response <span style="color:#f92672">=</span> ec2<span style="color:#f92672">.</span>describe_transit_gateway_route_tables()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">for</span> rt <span style="color:#f92672">in</span> response[<span style="color:#e6db74">&#39;TransitGatewayRouteTables&#39;</span>]:
+</span></span><span style="display:flex;"><span>        rt_id <span style="color:#f92672">=</span> rt[<span style="color:#e6db74">&#39;TransitGatewayRouteTableId&#39;</span>]
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># Get routes</span>
+</span></span><span style="display:flex;"><span>        routes <span style="color:#f92672">=</span> ec2<span style="color:#f92672">.</span>search_transit_gateway_routes(
+</span></span><span style="display:flex;"><span>            TransitGatewayRouteTableId<span style="color:#f92672">=</span>rt_id,
+</span></span><span style="display:flex;"><span>            Filters<span style="color:#f92672">=</span>[
+</span></span><span style="display:flex;"><span>                {
+</span></span><span style="display:flex;"><span>                    <span style="color:#e6db74">&#39;Name&#39;</span>: <span style="color:#e6db74">&#39;state&#39;</span>,
+</span></span><span style="display:flex;"><span>                    <span style="color:#e6db74">&#39;Values&#39;</span>: [<span style="color:#e6db74">&#39;active&#39;</span>, <span style="color:#e6db74">&#39;blackhole&#39;</span>]
+</span></span><span style="display:flex;"><span>                }
+</span></span><span style="display:flex;"><span>            ]
+</span></span><span style="display:flex;"><span>        )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># Analyze routes</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">for</span> route <span style="color:#f92672">in</span> routes[<span style="color:#e6db74">&#39;Routes&#39;</span>]:
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">if</span> route[<span style="color:#e6db74">&#39;State&#39;</span>] <span style="color:#f92672">==</span> <span style="color:#e6db74">&#39;blackhole&#39;</span>:
+</span></span><span style="display:flex;"><span>                print(<span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;Blackhole route detected: </span><span style="color:#e6db74">{</span>route<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>)
+</span></span><span style="display:flex;"><span>                <span style="color:#75715e"># Send alert</span>
+</span></span></code></pre></div></li>
+</ol>
+<h3 id="bước-11-implement-high-availability-routing">Bước 11: Implement High Availability Routing</h3>
+<ol>
+<li>
+<p><strong>Multi-AZ Transit Gateway Attachments</strong></p>
+<ul>
+<li>Ensure attachments span multiple AZs</li>
+<li>Configure redundant routing paths</li>
+<li>Test failover scenarios</li>
+</ul>
+</li>
+<li>
+<p><strong>Health Check Integration</strong></p>
+<ul>
+<li>Implement route health checks</li>
+<li>Automatic failover với Route 53 health checks</li>
+<li>Integration với CloudWatch alarms</li>
+</ul>
+</li>
+<li>
+<p><strong>Disaster Recovery Routing</strong></p>
+<ul>
+<li>Cross-region Transit Gateway peering</li>
+<li>Automated DR route activation</li>
+<li>Backup connectivity paths</li>
+</ul>
+</li>
+</ol>
+<h3 id="bước-12-performance-monitoring-và-tuning">Bước 12: Performance Monitoring và Tuning</h3>
+<ol>
+<li>
+<p><strong>Transit Gateway Metrics</strong></p>
+<ul>
+<li>Monitor connection counts</li>
+<li>Track bandwidth utilization</li>
+<li>Analyze latency metrics</li>
+</ul>
+</li>
+<li>
+<p><strong>Network Performance Analysis</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#f92672">import</span> boto3
+</span></span><span style="display:flex;"><span><span style="color:#f92672">from</span> datetime <span style="color:#f92672">import</span> datetime, timedelta
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">analyze_transit_gateway_performance</span>():
+</span></span><span style="display:flex;"><span>    cloudwatch <span style="color:#f92672">=</span> boto3<span style="color:#f92672">.</span>client(<span style="color:#e6db74">&#39;cloudwatch&#39;</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Get Transit Gateway metrics</span>
+</span></span><span style="display:flex;"><span>    end_time <span style="color:#f92672">=</span> datetime<span style="color:#f92672">.</span>utcnow()
+</span></span><span style="display:flex;"><span>    start_time <span style="color:#f92672">=</span> end_time <span style="color:#f92672">-</span> timedelta(hours<span style="color:#f92672">=</span><span style="color:#ae81ff">1</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    response <span style="color:#f92672">=</span> cloudwatch<span style="color:#f92672">.</span>get_metric_statistics(
+</span></span><span style="display:flex;"><span>        Namespace<span style="color:#f92672">=</span><span style="color:#e6db74">&#39;AWS/TransitGateway&#39;</span>,
+</span></span><span style="display:flex;"><span>        MetricName<span style="color:#f92672">=</span><span style="color:#e6db74">&#39;BytesIn&#39;</span>,
+</span></span><span style="display:flex;"><span>        Dimensions<span style="color:#f92672">=</span>[
+</span></span><span style="display:flex;"><span>            {
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#39;Name&#39;</span>: <span style="color:#e6db74">&#39;TransitGatewayId&#39;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#39;Value&#39;</span>: <span style="color:#e6db74">&#39;tgw-xxxxxxxxx&#39;</span>
+</span></span><span style="display:flex;"><span>            }
+</span></span><span style="display:flex;"><span>        ],
+</span></span><span style="display:flex;"><span>        StartTime<span style="color:#f92672">=</span>start_time,
+</span></span><span style="display:flex;"><span>        EndTime<span style="color:#f92672">=</span>end_time,
+</span></span><span style="display:flex;"><span>        Period<span style="color:#f92672">=</span><span style="color:#ae81ff">300</span>,
+</span></span><span style="display:flex;"><span>        Statistics<span style="color:#f92672">=</span>[<span style="color:#e6db74">&#39;Average&#39;</span>, <span style="color:#e6db74">&#39;Maximum&#39;</span>]
+</span></span><span style="display:flex;"><span>    )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> response
+</span></span></code></pre></div></li>
+<li>
+<p><strong>Route Optimization Recommendations</strong></p>
+<ul>
+<li>Identify suboptimal routing paths</li>
+<li>Recommend direct connections</li>
+<li>Cost optimization analysis</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h3 id="-checkpoint">📋 Checkpoint</h3>
+<p>Trước khi chuyển sang module tiếp theo, đảm bảo bạn có:</p>
+<p>✅ Transit Gateway created và configured<br>
+✅ Multiple VPCs attached với proper subnets<br>
+✅ Custom route tables với appropriate associations<br>
+✅ Route propagation configured correctly<br>
+✅ Cross-VPC connectivity tested và verified<br>
+✅ Performance monitoring implemented<br>
+✅ High availability routing configured</p>
+<h3 id="kiến-trúc-routing-hoàn-thành">Kiến trúc Routing Hoàn thành</h3>
+<pre tabindex="0"><code>                    Transit Gateway
+                         |
+        +----------------+----------------+
+        |                |                |
+   Workshop-VPC    Workshop-VPC-2   Shared-Services
+   (10.0.0.0/16)   (10.1.0.0/16)    (10.2.0.0/16)
+        |                |                |
+   Production-RT    Development-RT   Shared-RT
+   
+Route Tables:
+- Production-RT: Access to Shared Services only
+- Development-RT: Access to Shared Services + limited production
+- Shared-RT: Access to all environments
+</code></pre><h3 id="performance-benefits">Performance Benefits</h3>
+<p><strong>Routing Efficiency:</strong></p>
+<ul>
+<li><strong>Reduced Hops</strong>: Direct Transit Gateway routing</li>
+<li><strong>Lower Latency</strong>: Optimized path selection</li>
+<li><strong>Higher Throughput</strong>: ECMP load balancing</li>
+<li><strong>Better Redundancy</strong>: Multi-path routing</li>
+</ul>
+<p><strong>Operational Benefits:</strong></p>
+<ul>
+<li><strong>Simplified Management</strong>: Central routing control</li>
+<li><strong>Scalability</strong>: Easy addition of new VPCs</li>
+<li><strong>Security</strong>: Granular traffic control</li>
+<li><strong>Cost Optimization</strong>: Efficient data transfer paths</li>
+</ul>
+<h3 id="troubleshooting">Troubleshooting</h3>
+<p><strong>Routing Issues:</strong></p>
+<ul>
+<li>Verify route table associations</li>
+<li>Check route propagation settings</li>
+<li>Confirm security group rules</li>
+<li>Validate CIDR block overlaps</li>
+</ul>
+<p><strong>Performance Problems:</strong></p>
+<ul>
+<li>Monitor Transit Gateway metrics</li>
+<li>Analyze traffic patterns</li>
+<li>Check for routing loops</li>
+<li>Verify bandwidth limitations</li>
+</ul>
+<p><strong>Connectivity Problems:</strong></p>
+<ul>
+<li>Test with simple ping/telnet</li>
+<li>Use VPC Flow Logs để analyze traffic</li>
+<li>Check NACLs và security groups</li>
+<li>Verify DNS resolution</li>
+</ul>
+<h3 id="best-practices-implemented">Best Practices Implemented</h3>
+<ol>
+<li><strong>Segmentation</strong>: Separate route tables cho different environments</li>
+<li><strong>Security</strong>: Least privilege routing policies</li>
+<li><strong>Monitoring</strong>: Comprehensive visibility into routing</li>
+<li><strong>Automation</strong>: Automated failover và recovery</li>
+<li><strong>Documentation</strong>: Clear routing architecture documentation</li>
+</ol>
+<h3 id="bước-tiếp-theo">Bước tiếp theo</h3>
+<p>Với optimized routing architecture đã có, chuyển sang <a href="/vi/4-bandwidth-monitoring/">Module 4: Bandwidth Monitoring</a> để implement advanced performance monitoring và optimization.</p>
+<hr>
+<h3 id="tài-liệu-tham-khảo">Tài liệu tham khảo</h3>
+<ul>
+<li><a href="https://docs.aws.amazon.com/vpc/latest/tgw/">Transit Gateway User Guide</a></li>
+<li><a href="https://docs.aws.amazon.com/vpc/latest/tgw/tgw-route-tables.html">Transit Gateway Routing</a></li>
+<li><a href="https://docs.aws.amazon.com/vpc/latest/userguide/route-table-options.html">VPC Routing Best Practices</a></li>
+</ul>
+
+
+
+
+
+<footer class=" footline" >
+	
+</footer>
+
+        
+        </div> 
+        
+
+      </div>
+
+    <div id="navigation">
+        
+        
+        
+        
+            
+            
+                
+                    
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                        
+                        
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                        
+                        
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+        
+        
+
+
+	 
+	 
+		
+			<a class="nav nav-prev" href="/vi/2-flow-logs/" title="VPC Flow Logs và CloudWatch Monitoring"> <i class="fa fa-chevron-left"></i></a>
+		
+		
+			<a class="nav nav-next" href="/vi/4-bandwidth-monitoring/" title="Giám sát Băng thông và Tối ưu hóa Hiệu suất" style="margin-right: 0px;"><i class="fa fa-chevron-right"></i></a>
+		
+	
+    </div>
+
+    </section>
+    
+    <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
+      <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
+    </div>
+    <script src="/js/clipboard.min.js?1754747809"></script>
+    <script src="/js/perfect-scrollbar.min.js?1754747809"></script>
+    <script src="/js/perfect-scrollbar.jquery.min.js?1754747809"></script>
+    <script src="/js/jquery.sticky.js?1754747809"></script>
+    <script src="/js/featherlight.min.js?1754747809"></script>
+    <script src="/js/highlight.pack.js?1754747809"></script>
+    <script>hljs.initHighlightingOnLoad();</script>
+    <script src="/js/modernizr.custom-3.6.0.js?1754747809"></script>
+    <script src="/js/learn.js?1754747809"></script>
+    <script src="/js/hugo-learn.js?1754747809"></script>
+
+    <link href="/mermaid/mermaid.css?1754747809" rel="stylesheet" />
+    <script src="/mermaid/mermaid.js?1754747809"></script>
+    <script>
+        mermaid.initialize({ startOnLoad: true });
+    </script>
+    <script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+
+  ga('create', 'UA-158079754-2', 'auto');
+  ga('send', 'pageview');
+
+</script>
+  </body>
+</html>
