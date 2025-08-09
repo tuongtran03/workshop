@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en" class="js csstransforms3d">
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="Hugo 0.147.9">
+    <meta name="description" content="">
+<meta name="author" content="journeyoftheaverageguy@gmail.com">
+
+    <link rel="icon" href="/images/favicon.png" type="image/png">
+
+    <title>Resource Cleanup :: Create a new AWS account.</title>
+
+    
+    <link href="/css/nucleus.css?1754747809" rel="stylesheet">
+    <link href="/css/fontawesome-all.min.css?1754747809" rel="stylesheet">
+    <link href="/css/hybrid.css?1754747809" rel="stylesheet">
+    <link href="/css/featherlight.min.css?1754747809" rel="stylesheet">
+    <link href="/css/perfect-scrollbar.min.css?1754747809" rel="stylesheet">
+    <link href="/css/auto-complete.css?1754747809" rel="stylesheet">
+    <link href="/css/atom-one-dark-reasonable.css?1754747809" rel="stylesheet">
+    <link href="/css/theme.css?1754747809" rel="stylesheet">
+    <link href="/css/hugo-theme.css?1754747809" rel="stylesheet">
+    
+    <link href="/css/theme-workshop.css?1754747809" rel="stylesheet">
+    
+    
+
+    <script src="/js/jquery-3.3.1.min.js?1754747809"></script>
+
+    <style>
+      :root #header + #content > #left > #rlblock_left{
+          display:none !important;
+      }
+      
+    </style>
+    
+  </head>
+  <body class="" data-url="/7-clean-up/">
+    <nav id="sidebar" class="showVisitedLinks">
+
+
+
+  <div id="header-wrapper">
+    <div id="header">
+      <a id="logo" href="/">
+
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 30" width="30%"><defs><style>.cls-1{fill:#fff;}.cls-2{fill:#f90;fill-rule:evenodd;}</style></defs><title>AWS-Logo_White-Color</title><path class="cls-1" d="M14.09,10.85a4.7,4.7,0,0,0,.19,1.48,7.73,7.73,0,0,0,.54,1.19.77.77,0,0,1,.12.38.64.64,0,0,1-.32.49l-1,.7a.83.83,0,0,1-.44.15.69.69,0,0,1-.49-.23,3.8,3.8,0,0,1-.6-.77q-.25-.42-.51-1a6.14,6.14,0,0,1-4.89,2.3,4.54,4.54,0,0,1-3.32-1.19,4.27,4.27,0,0,1-1.22-3.2A4.28,4.28,0,0,1,3.61,7.75,6.06,6.06,0,0,1,7.69,6.46a12.47,12.47,0,0,1,1.76.13q.92.13,1.91.36V5.73a3.65,3.65,0,0,0-.79-2.66A3.81,3.81,0,0,0,7.86,2.3a7.71,7.71,0,0,0-1.79.22,12.78,12.78,0,0,0-1.79.57,4.55,4.55,0,0,1-.58.22l-.26,0q-.35,0-.35-.52V2a1.09,1.09,0,0,1,.12-.58,1.2,1.2,0,0,1,.47-.35A10.88,10.88,0,0,1,5.77.32,10.19,10.19,0,0,1,8.36,0a6,6,0,0,1,4.35,1.35,5.49,5.49,0,0,1,1.38,4.09ZM7.34,13.38a5.36,5.36,0,0,0,1.72-.31A3.63,3.63,0,0,0,10.63,12,2.62,2.62,0,0,0,11.19,11a5.63,5.63,0,0,0,.16-1.44v-.7a14.35,14.35,0,0,0-1.53-.28,12.37,12.37,0,0,0-1.56-.1,3.84,3.84,0,0,0-2.47.67A2.34,2.34,0,0,0,5,11a2.35,2.35,0,0,0,.61,1.76A2.4,2.4,0,0,0,7.34,13.38Zm13.35,1.8a1,1,0,0,1-.64-.16,1.3,1.3,0,0,1-.35-.65L15.81,1.51a3,3,0,0,1-.15-.67.36.36,0,0,1,.41-.41H17.7a1,1,0,0,1,.65.16,1.4,1.4,0,0,1,.33.65l2.79,11,2.59-11A1.17,1.17,0,0,1,24.39.6a1.1,1.1,0,0,1,.67-.16H26.4a1.1,1.1,0,0,1,.67.16,1.17,1.17,0,0,1,.32.65L30,12.39,32.88,1.25A1.39,1.39,0,0,1,33.22.6a1,1,0,0,1,.65-.16h1.54a.36.36,0,0,1,.41.41,1.36,1.36,0,0,1,0,.26,3.64,3.64,0,0,1-.12.41l-4,12.86a1.3,1.3,0,0,1-.35.65,1,1,0,0,1-.64.16H29.25a1,1,0,0,1-.67-.17,1.26,1.26,0,0,1-.32-.67L25.67,3.64,23.11,14.34a1.26,1.26,0,0,1-.32.67,1,1,0,0,1-.67.17Zm21.36.44a11.28,11.28,0,0,1-2.56-.29,7.44,7.44,0,0,1-1.92-.67,1,1,0,0,1-.61-.93v-.84q0-.52.38-.52a.9.9,0,0,1,.31.06l.42.17a8.77,8.77,0,0,0,1.83.58,9.78,9.78,0,0,0,2,.2,4.48,4.48,0,0,0,2.43-.55,1.76,1.76,0,0,0,.86-1.57,1.61,1.61,0,0,0-.45-1.16A4.29,4.29,0,0,0,43,9.22l-2.41-.76A5.15,5.15,0,0,1,38,6.78a3.94,3.94,0,0,1-.83-2.41,3.7,3.7,0,0,1,.45-1.85,4.47,4.47,0,0,1,1.19-1.37A5.27,5.27,0,0,1,40.51.29,7.4,7.4,0,0,1,42.6,0a8.87,8.87,0,0,1,1.12.07q.57.07,1.08.19t.95.26a4.27,4.27,0,0,1,.7.29,1.59,1.59,0,0,1,.49.41.94.94,0,0,1,.15.55v.79q0,.52-.38.52a1.76,1.76,0,0,1-.64-.2,7.74,7.74,0,0,0-3.2-.64,4.37,4.37,0,0,0-2.21.47,1.6,1.6,0,0,0-.79,1.48,1.58,1.58,0,0,0,.49,1.18,4.94,4.94,0,0,0,1.83.92L44.55,7a5.08,5.08,0,0,1,2.57,1.6A3.76,3.76,0,0,1,47.9,11a4.21,4.21,0,0,1-.44,1.93,4.4,4.4,0,0,1-1.21,1.47,5.43,5.43,0,0,1-1.85.93A8.25,8.25,0,0,1,42.05,15.62Z"></path><path class="cls-2" d="M45.19,23.81C39.72,27.85,31.78,30,25,30A36.64,36.64,0,0,1,.22,20.57c-.51-.46-.06-1.09.56-.74A49.78,49.78,0,0,0,25.53,26.4,49.23,49.23,0,0,0,44.4,22.53C45.32,22.14,46.1,23.14,45.19,23.81Z"></path><path class="cls-2" d="M47.47,21.21c-.7-.9-4.63-.42-6.39-.21-.53.06-.62-.4-.14-.74,3.13-2.2,8.27-1.57,8.86-.83s-.16,5.89-3.09,8.35c-.45.38-.88.18-.68-.32C46.69,25.8,48.17,22.11,47.47,21.21Z"></path></svg>
+
+</a>
+
+    </div>
+    
+        <div class="searchbox">
+    <label for="search-by"><i class="fas fa-search"></i></label>
+    <input data-search-input id="search-by" type="search" placeholder="Search...">
+    <span data-search-clear=""><i class="fas fa-times"></i></span>
+</div>
+
+
+
+    
+
+<script type="text/javascript" src="/js/lunr.min.js?1754747809"></script>
+<script type="text/javascript" src="/js/auto-complete.js?1754747809"></script>
+<script type="text/javascript">
+    var baseurl = "\/\/localhost:1313\/";
+</script>
+<script type="text/javascript" src="/js/search.js?1754747809"></script>
+
+    
+  </div>
+
+    <div class="highlightable">
+    <ul class="topics">
+
+        
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/1-vpc-setup/" title="VPC Setup and Configuration" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/1-vpc-setup/">
+           <b> 1. </b> VPC Setup and Configuration
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/2-flow-logs/" title="VPC Flow Logs Implementation" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/2-flow-logs/">
+           <b> 2. </b> VPC Flow Logs Implementation
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/3-routing-optimization/" title="Routing Optimization Strategies" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/3-routing-optimization/">
+           <b> 3. </b> Routing Optimization Strategies
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/4-bandwidth-monitoring/" title="Bandwidth Monitoring Setup" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/4-bandwidth-monitoring/">
+           <b> 4. </b> Bandwidth Monitoring Setup
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/5-cost-modeling/" title="Cost Modeling and Optimization" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/5-cost-modeling/">
+           <b> 5. </b> Cost Modeling and Optimization
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/6-summary/" title="Workshop Summary" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/6-summary/">
+           <b> 6. </b> Workshop Summary
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/7-clean-up/" title="Resource Cleanup" class="dd-item 
+        
+        active
+        
+        ">
+      <a href="/7-clean-up/">
+           <b> 7. </b> Resource Cleanup
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
+         
+    </ul>
+
+    
+    
+      <section id="shortcuts">
+        <h3>More</h3>
+        <ul>
+          
+              <li> 
+                  <a class="padding" href="https://aws.amazon.com/blogs"><i class='fab fa-aws'></i> AWS Study Group - Blog</a>
+              </li>
+          
+              <li> 
+                  <a class="padding" href="https://www.facebook.com/groups/awsstudygroupfcj"><i class='fab fa-facebook'></i> AWS Study Group - FB Group</a>
+              </li>
+          
+        </ul>
+      </section>
+    
+
+    
+    <section id="prefooter">
+      <hr/>
+      <ul>
+      
+        <li>
+          <a class="padding">
+            <i class="fas fa-language fa-fw"></i>
+          <div class="select-style">
+            <select id="select-language" onchange="location = this.value;">
+          
+          
+          
+              
+              
+                  
+                    
+                    
+                      <option id="en" value="//localhost:1313/7-clean-up/" selected>English</option>
+                    
+                  
+              
+                  
+              
+          
+              
+              
+                  
+              
+                  
+                    
+                    
+                      <option id="vi" value="//localhost:1313/vi/7-clean-up/">Tiếng Việt</option>
+                    
+                  
+              
+          
+        </select>
+        <svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+          width="255px" height="255px" viewBox="0 0 255 255" style="enable-background:new 0 0 255 255;" xml:space="preserve">
+          <g>
+            <g id="arrow-drop-down">
+              <polygon points="0,63.75 127.5,191.25 255,63.75 		" />
+            </g>
+          </g>
+        </svg>
+        </div>
+        </a>
+        </li>
+      
+      
+      
+        <li><a class="padding" href="#" data-clear-history-toggle=""><i class="fas fa-history fa-fw"></i> Clear History</a></li>
+      
+      </ul>
+    </section>
+    
+    <section id="footer">
+      <left>
+    
+     <b> Workshop</b> <br>
+    <img src="https://hitwebcounter.com/counter/counter.php?page=7830891&style=0038&nbdigits=9&type=page&initCount=0" title="Migrate" Alt="web counter"   border="0" /></a>  <br>
+     <b> <a href="https://cloudjourney.awsstudygroup.com/">Cloud Journey</a></b> <br>
+    <img src="https://hitwebcounter.com/counter/counter.php?page=7830807&style=0038&nbdigits=9&type=page&initCount=0" title="Total CLoud Journey" Alt="web counter"   border="0"   />
+     
+</left>
+<left>
+    <br>
+    <br>
+        <b> Last Updated </b> <br>
+        <i><font color=orange>26-11-2023</font></i>
+    </left>
+    <left>
+        <br>
+        <br>
+            <b> Team </b> <br>
+           
+            <i>
+                <a href="https://www.linkedin.com/in/jotaguy"  style="color:orange">Gia Hưng</a>
+        </i>
+        </left>
+
+<script async defer src="https://buttons.github.io/buttons.js"></script>
+
+    </section>
+  </div>
+</nav>
+
+
+
+
+        <section id="body">
+        <div id="overlay"></div>
+        <div class="padding highlightable">
+              
+              <div>
+                <div id="top-bar">
+                
+                
+                <div id="breadcrumbs" itemscope="" itemtype="http://data-vocabulary.org/Breadcrumb">
+                    <span id="sidebar-toggle-span">
+                        <a href="#" id="sidebar-toggle" data-sidebar-toggle="">
+                          <i class="fas fa-bars"></i>
+                        </a>
+                    </span>
+                  
+                  <span id="toc-menu"><i class="fas fa-list-alt"></i></span>
+                  
+                  <span class="links">
+                 
+                 
+                    
+          
+          
+            
+            
+          
+          
+            <a href='/'>AWS VPC Workshop - Network Optimization and Cost Management</a> > Resource Cleanup
+          
+        
+          
+        
+                 
+                  </span>
+                </div>
+                
+                    <div class="progress">
+    <div class="wrapper">
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#resource-cleanup">Resource Cleanup</a>
+      <ul>
+        <li><a href="#estimated-cost-savings">Estimated Cost Savings</a></li>
+      </ul>
+    </li>
+    <li><a href="#step-by-step-cleanup-process">Step-by-Step Cleanup Process</a>
+      <ul>
+        <li><a href="#step-1-terminate-ec2-instances">Step 1: Terminate EC2 Instances</a></li>
+        <li><a href="#step-2-delete-load-balancers-if-created">Step 2: Delete Load Balancers (if created)</a></li>
+        <li><a href="#step-3-remove-vpc-endpoints">Step 3: Remove VPC Endpoints</a></li>
+        <li><a href="#step-4-delete-nat-gateways">Step 4: Delete NAT Gateways</a></li>
+        <li><a href="#step-5-delete-security-groups">Step 5: Delete Security Groups</a></li>
+        <li><a href="#step-6-remove-cloudwatch-resources">Step 6: Remove CloudWatch Resources</a></li>
+        <li><a href="#step-7-delete-lambda-functions-if-created">Step 7: Delete Lambda Functions (if created)</a></li>
+        <li><a href="#step-8-remove-network-acls-if-modified">Step 8: Remove Network ACLs (if modified)</a></li>
+        <li><a href="#step-9-delete-subnets">Step 9: Delete Subnets</a></li>
+        <li><a href="#step-10-delete-route-tables">Step 10: Delete Route Tables</a></li>
+        <li><a href="#step-11-delete-internet-gateway">Step 11: Delete Internet Gateway</a></li>
+        <li><a href="#step-12-delete-vpc">Step 12: Delete VPC</a></li>
+      </ul>
+    </li>
+    <li><a href="#verification-steps">Verification Steps</a>
+      <ul>
+        <li><a href="#confirm-all-resources-are-deleted">Confirm All Resources Are Deleted</a></li>
+        <li><a href="#check-aws-billing">Check AWS Billing</a></li>
+      </ul>
+    </li>
+    <li><a href="#common-cleanup-issues-and-solutions">Common Cleanup Issues and Solutions</a>
+      <ul>
+        <li><a href="#issue-1-cannot-delete-security-group">Issue 1: Cannot Delete Security Group</a></li>
+        <li><a href="#issue-2-cannot-delete-subnet">Issue 2: Cannot Delete Subnet</a></li>
+        <li><a href="#issue-3-cannot-delete-vpc">Issue 3: Cannot Delete VPC</a></li>
+      </ul>
+    </li>
+    <li><a href="#cost-verification">Cost Verification</a>
+      <ul>
+        <li><a href="#final-billing-check">Final Billing Check</a></li>
+      </ul>
+    </li>
+    <li><a href="#cleanup-automation-script">Cleanup Automation Script</a></li>
+    <li><a href="#summary">Summary</a></li>
+  </ul>
+</nav>
+    </div>
+</div>
+
+                
+              </div>
+            </div>
+            
+        <div id="head-tags">
+        
+        </div>
+        
+        <div id="body-inner">
+          
+            <h1>
+              
+              Resource Cleanup
+            </h1>
+          
+
+        
+
+
+
+	<h2 id="resource-cleanup">Resource Cleanup</h2>
+<p>To avoid ongoing charges after completing this workshop, it&rsquo;s important to properly clean up all AWS resources that were created during the exercises.</p>
+
+<div class="notices warning" ><p><strong>Important</strong>: Follow the cleanup steps in the correct order to avoid dependency issues. Some resources must be deleted before others due to AWS dependency requirements.</p>
+</div>
+
+<h3 id="estimated-cost-savings">Estimated Cost Savings</h3>
+<p>By cleaning up these resources, you&rsquo;ll avoid:</p>
+<ul>
+<li><strong>EC2 Instance charges</strong>: ~$0.10-0.50 per hour depending on instance type</li>
+<li><strong>NAT Gateway charges</strong>: ~$0.045 per hour + data processing fees</li>
+<li><strong>VPC Endpoint charges</strong>: ~$0.01 per hour per endpoint</li>
+<li><strong>CloudWatch Log storage</strong>: ~$0.50 per GB per month</li>
+<li><strong>Elastic IP charges</strong>: ~$0.005 per hour for unused IPs</li>
+</ul>
+<hr>
+<h2 id="step-by-step-cleanup-process">Step-by-Step Cleanup Process</h2>
+<h3 id="step-1-terminate-ec2-instances">Step 1: Terminate EC2 Instances</h3>
+<p><strong>1.1 Stop and Terminate Test Instances:</strong></p>
+<p>Navigate to <strong>EC2 Dashboard &gt; Instances</strong>:</p>
+<ol>
+<li>Select all test instances created during the workshop</li>
+<li><strong>Actions</strong> &gt; <strong>Instance State</strong> &gt; <strong>Stop</strong> (wait for instances to stop)</li>
+<li><strong>Actions</strong> &gt; <strong>Instance State</strong> &gt; <strong>Terminate</strong></li>
+<li>Confirm termination by typing &ldquo;terminate&rdquo; when prompted</li>
+</ol>
+<p><strong>CLI Method:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># List instances in your VPC</span>
+</span></span><span style="display:flex;"><span>aws ec2 describe-instances --filters Name<span style="color:#f92672">=</span>vpc-id,Values<span style="color:#f92672">=</span>vpc-12345678 --query <span style="color:#e6db74">&#39;Reservations[*].Instances[*].[InstanceId,State.Name]&#39;</span> --output table
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Terminate specific instances</span>
+</span></span><span style="display:flex;"><span>aws ec2 terminate-instances --instance-ids i-1234567890abcdef0 i-0987654321fedcba0
+</span></span></code></pre></div><p><strong>1.2 Wait for Termination:</strong></p>
+<ul>
+<li>Wait until all instances show &ldquo;terminated&rdquo; status</li>
+<li>This may take 2-3 minutes</li>
+</ul>
+<hr>
+<h3 id="step-2-delete-load-balancers-if-created">Step 2: Delete Load Balancers (if created)</h3>
+<p><strong>2.1 Application Load Balancer:</strong></p>
+<ol>
+<li>Navigate to <strong>EC2 Dashboard &gt; Load Balancers</strong></li>
+<li>Select workshop load balancer</li>
+<li><strong>Actions</strong> &gt; <strong>Delete</strong></li>
+<li>Confirm deletion</li>
+</ol>
+<p><strong>2.2 Target Groups:</strong></p>
+<ol>
+<li>Navigate to <strong>EC2 Dashboard &gt; Target Groups</strong></li>
+<li>Select workshop target groups</li>
+<li><strong>Actions</strong> &gt; <strong>Delete</strong></li>
+</ol>
+<hr>
+<h3 id="step-3-remove-vpc-endpoints">Step 3: Remove VPC Endpoints</h3>
+<p><strong>3.1 Delete VPC Endpoints:</strong></p>
+<p>Navigate to <strong>VPC Dashboard &gt; Endpoints</strong>:</p>
+<ol>
+<li>Select all endpoints created during the workshop:
+<ul>
+<li>S3 Gateway Endpoint</li>
+<li>EC2 Interface Endpoint</li>
+<li>CloudWatch Interface Endpoint</li>
+<li>Any other service endpoints</li>
+</ul>
+</li>
+<li><strong>Actions</strong> &gt; <strong>Delete VPC endpoints</strong></li>
+<li>Type &ldquo;delete&rdquo; to confirm</li>
+</ol>
+<p><strong>CLI Method:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># List VPC endpoints</span>
+</span></span><span style="display:flex;"><span>aws ec2 describe-vpc-endpoints --filters Name<span style="color:#f92672">=</span>vpc-id,Values<span style="color:#f92672">=</span>vpc-12345678
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Delete VPC endpoints</span>
+</span></span><span style="display:flex;"><span>aws ec2 delete-vpc-endpoint --vpc-endpoint-id vpce-12345678abcdef01
+</span></span></code></pre></div><hr>
+<h3 id="step-4-delete-nat-gateways">Step 4: Delete NAT Gateways</h3>
+
+<div class="notices info" ><p><strong>Important</strong>: NAT Gateways continue to incur charges even when not in use. Delete them promptly to avoid unnecessary costs.</p>
+</div>
+
+<p><strong>4.1 Delete NAT Gateways:</strong></p>
+<p>Navigate to <strong>VPC Dashboard &gt; NAT Gateways</strong>:</p>
+<ol>
+<li>Select NAT Gateway created in public subnet</li>
+<li><strong>Actions</strong> &gt; <strong>Delete NAT gateway</strong></li>
+<li>Type &ldquo;delete&rdquo; to confirm</li>
+<li><strong>Wait 5-10 minutes</strong> for deletion to complete</li>
+</ol>
+<p><strong>4.2 Release Elastic IP Addresses:</strong></p>
+<p>Navigate to <strong>EC2 Dashboard &gt; Elastic IPs</strong>:</p>
+<ol>
+<li>Select Elastic IP that was attached to NAT Gateway</li>
+<li><strong>Actions</strong> &gt; <strong>Release Elastic IP address</strong></li>
+<li>Confirm release</li>
+</ol>
+<p><strong>CLI Method:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># List NAT Gateways</span>
+</span></span><span style="display:flex;"><span>aws ec2 describe-nat-gateways --filter Name<span style="color:#f92672">=</span>vpc-id,Values<span style="color:#f92672">=</span>vpc-12345678
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Delete NAT Gateway</span>
+</span></span><span style="display:flex;"><span>aws ec2 delete-nat-gateway --nat-gateway-id nat-12345678abcdef01
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># List and release Elastic IPs</span>
+</span></span><span style="display:flex;"><span>aws ec2 describe-addresses --filters Name<span style="color:#f92672">=</span>domain,Values<span style="color:#f92672">=</span>vpc
+</span></span><span style="display:flex;"><span>aws ec2 release-address --allocation-id eipalloc-12345678
+</span></span></code></pre></div><hr>
+<h3 id="step-5-delete-security-groups">Step 5: Delete Security Groups</h3>
+<p><strong>5.1 Delete Custom Security Groups:</strong></p>
+<p>Navigate to <strong>VPC Dashboard &gt; Security Groups</strong>:</p>
+<ol>
+<li><strong>DO NOT DELETE</strong> the default security group</li>
+<li>Select custom security groups created during workshop:
+<ul>
+<li>Web-Server-SG</li>
+<li>Database-SG</li>
+<li>ALB-SG</li>
+<li>Any other custom security groups</li>
+</ul>
+</li>
+<li><strong>Actions</strong> &gt; <strong>Delete security groups</strong></li>
+</ol>
+
+<div class="notices warning" ><p><strong>Note</strong>: You cannot delete a security group that is referenced by another security group. If you encounter errors, check for cross-references and delete in the correct order.</p>
+</div>
+
+<hr>
+<h3 id="step-6-remove-cloudwatch-resources">Step 6: Remove CloudWatch Resources</h3>
+<p><strong>6.1 Delete CloudWatch Alarms:</strong></p>
+<p>Navigate to <strong>CloudWatch Dashboard &gt; Alarms</strong>:</p>
+<ol>
+<li>Select all workshop-related alarms:
+<ul>
+<li>High-Bandwidth-Usage</li>
+<li>NAT-Gateway-Bandwidth-Alert</li>
+<li>VPC-Endpoint-Usage</li>
+<li>Any custom alarms created</li>
+</ul>
+</li>
+<li><strong>Actions</strong> &gt; <strong>Delete</strong></li>
+</ol>
+<p><strong>6.2 Delete CloudWatch Dashboards:</strong></p>
+<p>Navigate to <strong>CloudWatch Dashboard &gt; Dashboards</strong>:</p>
+<ol>
+<li>Select workshop dashboards:
+<ul>
+<li>VPC-Network-Performance</li>
+<li>Cost-Monitoring</li>
+<li>Any custom dashboards</li>
+</ul>
+</li>
+<li><strong>Actions</strong> &gt; <strong>Delete dashboard</strong></li>
+</ol>
+<p><strong>6.3 Delete Log Groups:</strong></p>
+<p>Navigate to <strong>CloudWatch Dashboard &gt; Log groups</strong>:</p>
+<ol>
+<li>Select workshop log groups:
+<ul>
+<li><code>/aws/vpc/flowlogs</code></li>
+<li><code>/aws/lambda/cost-monitoring</code></li>
+<li>Any custom log groups</li>
+</ul>
+</li>
+<li><strong>Actions</strong> &gt; <strong>Delete log group</strong></li>
+</ol>
+<p><strong>CLI Method:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># Delete CloudWatch alarms</span>
+</span></span><span style="display:flex;"><span>aws cloudwatch delete-alarms --alarm-names <span style="color:#e6db74">&#34;High-Bandwidth-Usage&#34;</span> <span style="color:#e6db74">&#34;NAT-Gateway-Bandwidth-Alert&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Delete log groups</span>
+</span></span><span style="display:flex;"><span>aws logs delete-log-group --log-group-name <span style="color:#e6db74">&#34;/aws/vpc/flowlogs&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Delete dashboards</span>
+</span></span><span style="display:flex;"><span>aws cloudwatch delete-dashboards --dashboard-names <span style="color:#e6db74">&#34;VPC-Network-Performance&#34;</span>
+</span></span></code></pre></div><hr>
+<h3 id="step-7-delete-lambda-functions-if-created">Step 7: Delete Lambda Functions (if created)</h3>
+<p><strong>7.1 Delete Lambda Functions:</strong></p>
+<p>Navigate to <strong>Lambda Dashboard &gt; Functions</strong>:</p>
+<ol>
+<li>Select workshop-related functions:
+<ul>
+<li>cost-monitoring-function</li>
+<li>bandwidth-response-function</li>
+<li>Any automation functions created</li>
+</ul>
+</li>
+<li><strong>Actions</strong> &gt; <strong>Delete</strong></li>
+<li>Type &ldquo;delete&rdquo; to confirm</li>
+</ol>
+<p><strong>7.2 Delete IAM Roles (if created for Lambda):</strong></p>
+<p>Navigate to <strong>IAM Dashboard &gt; Roles</strong>:</p>
+<ol>
+<li>Select Lambda execution roles created for workshop</li>
+<li><strong>Delete role</strong></li>
+</ol>
+<hr>
+<h3 id="step-8-remove-network-acls-if-modified">Step 8: Remove Network ACLs (if modified)</h3>
+<p><strong>8.1 Reset Custom Network ACLs:</strong></p>
+<p>Navigate to <strong>VPC Dashboard &gt; Network ACLs</strong>:</p>
+<ol>
+<li>If you modified the default NACL, reset rules to default settings</li>
+<li>If you created custom NACLs:
+<ul>
+<li>Remove subnet associations first</li>
+<li>Then delete the custom NACL</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h3 id="step-9-delete-subnets">Step 9: Delete Subnets</h3>
+<p><strong>9.1 Delete Subnets:</strong></p>
+<p>Navigate to <strong>VPC Dashboard &gt; Subnets</strong>:</p>
+<ol>
+<li>Select all subnets created during workshop:
+<ul>
+<li>Public-Subnet-AZ1</li>
+<li>Private-Subnet-AZ1</li>
+<li>Public-Subnet-AZ2 (if created)</li>
+<li>Private-Subnet-AZ2 (if created)</li>
+</ul>
+</li>
+<li><strong>Actions</strong> &gt; <strong>Delete subnet</strong></li>
+</ol>
+<p><strong>CLI Method:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># List subnets</span>
+</span></span><span style="display:flex;"><span>aws ec2 describe-subnets --filters Name<span style="color:#f92672">=</span>vpc-id,Values<span style="color:#f92672">=</span>vpc-12345678
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Delete subnets</span>
+</span></span><span style="display:flex;"><span>aws ec2 delete-subnet --subnet-id subnet-12345678abcdef01
+</span></span></code></pre></div><hr>
+<h3 id="step-10-delete-route-tables">Step 10: Delete Route Tables</h3>
+<p><strong>10.1 Delete Custom Route Tables:</strong></p>
+<p>Navigate to <strong>VPC Dashboard &gt; Route tables</strong>:</p>
+<ol>
+<li><strong>DO NOT DELETE</strong> the main route table</li>
+<li>Select custom route tables:
+<ul>
+<li>Public-Route-Table</li>
+<li>Private-Route-Table-AZ1</li>
+<li>Any other custom route tables</li>
+</ul>
+</li>
+<li><strong>Actions</strong> &gt; <strong>Delete route table</strong></li>
+</ol>
+<hr>
+<h3 id="step-11-delete-internet-gateway">Step 11: Delete Internet Gateway</h3>
+<p><strong>11.1 Detach and Delete Internet Gateway:</strong></p>
+<p>Navigate to <strong>VPC Dashboard &gt; Internet Gateways</strong>:</p>
+<ol>
+<li>Select the Internet Gateway attached to your workshop VPC</li>
+<li><strong>Actions</strong> &gt; <strong>Detach from VPC</strong></li>
+<li>Select your VPC and confirm detachment</li>
+<li>After detachment completes: <strong>Actions</strong> &gt; <strong>Delete internet gateway</strong></li>
+</ol>
+<p><strong>CLI Method:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># Detach Internet Gateway</span>
+</span></span><span style="display:flex;"><span>aws ec2 detach-internet-gateway --internet-gateway-id igw-12345678 --vpc-id vpc-12345678
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Delete Internet Gateway</span>
+</span></span><span style="display:flex;"><span>aws ec2 delete-internet-gateway --internet-gateway-id igw-12345678
+</span></span></code></pre></div><hr>
+<h3 id="step-12-delete-vpc">Step 12: Delete VPC</h3>
+<p><strong>12.1 Delete the VPC:</strong></p>
+<p>Navigate to <strong>VPC Dashboard &gt; Your VPCs</strong>:</p>
+<ol>
+<li>Select the workshop VPC (e.g., &ldquo;Workshop-VPC&rdquo;)</li>
+<li><strong>Actions</strong> &gt; <strong>Delete VPC</strong></li>
+<li>Type &ldquo;delete&rdquo; to confirm</li>
+</ol>
+<p><strong>CLI Method:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># Delete VPC</span>
+</span></span><span style="display:flex;"><span>aws ec2 delete-vpc --vpc-id vpc-12345678
+</span></span></code></pre></div><hr>
+<h2 id="verification-steps">Verification Steps</h2>
+<h3 id="confirm-all-resources-are-deleted">Confirm All Resources Are Deleted</h3>
+<ol>
+<li><strong>VPC Dashboard</strong>: Verify no workshop VPCs remain</li>
+<li><strong>EC2 Dashboard</strong>: Verify no workshop instances or load balancers remain</li>
+<li><strong>CloudWatch</strong>: Verify no workshop dashboards or alarms remain</li>
+<li><strong>Billing Dashboard</strong>: Check for any ongoing charges</li>
+</ol>
+<h3 id="check-aws-billing">Check AWS Billing</h3>
+<p>Navigate to <strong>AWS Billing Dashboard</strong>:</p>
+<ol>
+<li><strong>Cost Explorer</strong> &gt; <strong>Daily costs</strong></li>
+<li>Filter by service (EC2, VPC, CloudWatch)</li>
+<li>Verify charges have stopped for deleted resources</li>
+</ol>
+
+<div class="notices info" ><p><strong>Note</strong>: Some charges (like CloudWatch log storage) may continue for a few hours after deletion as AWS processes the final billing period.</p>
+</div>
+
+<hr>
+<h2 id="common-cleanup-issues-and-solutions">Common Cleanup Issues and Solutions</h2>
+<h3 id="issue-1-cannot-delete-security-group">Issue 1: Cannot Delete Security Group</h3>
+<p><strong>Error</strong>: &ldquo;has a dependent object&rdquo;
+<strong>Solution</strong>: Check for:</p>
+<ul>
+<li>EC2 instances still referencing the security group</li>
+<li>Other security groups referencing this one</li>
+<li>Load balancers using the security group</li>
+</ul>
+<h3 id="issue-2-cannot-delete-subnet">Issue 2: Cannot Delete Subnet</h3>
+<p><strong>Error</strong>: &ldquo;has dependencies&rdquo;
+<strong>Solution</strong>: Ensure you&rsquo;ve deleted:</p>
+<ul>
+<li>All EC2 instances in the subnet</li>
+<li>NAT Gateways in the subnet</li>
+<li>Load balancers in the subnet</li>
+<li>VPC endpoints using the subnet</li>
+</ul>
+<h3 id="issue-3-cannot-delete-vpc">Issue 3: Cannot Delete VPC</h3>
+<p><strong>Error</strong>: &ldquo;has dependencies&rdquo;<br>
+<strong>Solution</strong>: Verify deletion of:</p>
+<ul>
+<li>All subnets</li>
+<li>Internet Gateway (detached and deleted)</li>
+<li>NAT Gateways</li>
+<li>VPC endpoints</li>
+<li>Custom route tables</li>
+<li>Custom security groups</li>
+<li>Custom NACLs</li>
+</ul>
+<hr>
+<h2 id="cost-verification">Cost Verification</h2>
+<p>After cleanup completion, you should see:</p>
+<ul>
+<li><strong>Immediate cost reduction</strong> for hourly resources (EC2, NAT Gateway)</li>
+<li><strong>Gradual cost reduction</strong> for storage-based resources (CloudWatch Logs)</li>
+<li><strong>Zero ongoing charges</strong> for workshop resources within 24 hours</li>
+</ul>
+<h3 id="final-billing-check">Final Billing Check</h3>
+<ul>
+<li>Review next month&rsquo;s bill to confirm no unexpected charges</li>
+<li>Set up billing alerts if not already configured</li>
+<li>Consider AWS Budgets for ongoing cost monitoring</li>
+</ul>
+<hr>
+<h2 id="cleanup-automation-script">Cleanup Automation Script</h2>
+<p>For future workshops, you can automate cleanup with this script:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e">#!/bin/bash
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span><span style="color:#75715e"># Workshop cleanup automation script</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>VPC_ID<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;vpc-12345678&#34;</span>  <span style="color:#75715e"># Replace with your VPC ID</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;Starting VPC workshop cleanup...&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Terminate instances</span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;Terminating EC2 instances...&#34;</span>
+</span></span><span style="display:flex;"><span>INSTANCES<span style="color:#f92672">=</span><span style="color:#66d9ef">$(</span>aws ec2 describe-instances --filters Name<span style="color:#f92672">=</span>vpc-id,Values<span style="color:#f92672">=</span>$VPC_ID Name<span style="color:#f92672">=</span>instance-state-name,Values<span style="color:#f92672">=</span>running,stopped --query <span style="color:#e6db74">&#39;Reservations[*].Instances[*].InstanceId&#39;</span> --output text<span style="color:#66d9ef">)</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">if</span> <span style="color:#f92672">[</span> ! -z <span style="color:#e6db74">&#34;</span>$INSTANCES<span style="color:#e6db74">&#34;</span> <span style="color:#f92672">]</span>; <span style="color:#66d9ef">then</span>
+</span></span><span style="display:flex;"><span>    aws ec2 terminate-instances --instance-ids $INSTANCES
+</span></span><span style="display:flex;"><span>    echo <span style="color:#e6db74">&#34;Waiting for instances to terminate...&#34;</span>
+</span></span><span style="display:flex;"><span>    aws ec2 wait instance-terminated --instance-ids $INSTANCES
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">fi</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Delete VPC endpoints</span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;Deleting VPC endpoints...&#34;</span>
+</span></span><span style="display:flex;"><span>aws ec2 describe-vpc-endpoints --filters Name<span style="color:#f92672">=</span>vpc-id,Values<span style="color:#f92672">=</span>$VPC_ID --query <span style="color:#e6db74">&#39;VpcEndpoints[*].VpcEndpointId&#39;</span> --output text | xargs -n1 aws ec2 delete-vpc-endpoint --vpc-endpoint-id
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Delete NAT gateways</span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;Deleting NAT gateways...&#34;</span>
+</span></span><span style="display:flex;"><span>aws ec2 describe-nat-gateways --filter Name<span style="color:#f92672">=</span>vpc-id,Values<span style="color:#f92672">=</span>$VPC_ID --query <span style="color:#e6db74">&#39;NatGateways[*].NatGatewayId&#39;</span> --output text | xargs -n1 aws ec2 delete-nat-gateway --nat-gateway-id
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;Cleanup initiated. Please verify completion in AWS Console.&#34;</span>
+</span></span></code></pre></div><hr>
+<h2 id="summary">Summary</h2>
+<p>By completing these cleanup steps, you have:
+✅ <strong>Terminated</strong> all workshop EC2 instances<br>
+✅ <strong>Deleted</strong> VPC endpoints and NAT Gateways<br>
+✅ <strong>Removed</strong> custom security groups and route tables<br>
+✅ <strong>Cleaned up</strong> CloudWatch alarms and dashboards<br>
+✅ <strong>Deleted</strong> the workshop VPC and all components<br>
+✅ <strong>Stopped</strong> ongoing AWS charges for workshop resources</p>
+<p><strong>Estimated cleanup time</strong>: 15-20 minutes<br>
+<strong>Cost savings</strong>: $50-200 per month (depending on resources used)</p>
+
+<div class="notices tip" ><p><strong>Best Practice</strong>: Always clean up workshop and test resources promptly to avoid unexpected charges. Consider setting up AWS Budgets with alerts for ongoing cost monitoring.</p>
+</div>
+
+
+
+
+
+
+<footer class=" footline" >
+	
+</footer>
+
+        
+        </div> 
+        
+
+      </div>
+
+    <div id="navigation">
+        
+        
+        
+        
+            
+            
+                
+                    
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                        
+                        
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+        
+        
+
+
+	 
+	 
+		
+			<a class="nav nav-prev" href="/6-summary/" title="Workshop Summary"> <i class="fa fa-chevron-left"></i></a>
+		
+		
+			<a class="nav nav-next" href="/1-vpc-setup/" title="VPC Setup and Configuration" style="margin-right: 0px;"><i class="fa fa-chevron-right"></i></a>
+		
+	
+    </div>
+
+    </section>
+    
+    <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
+      <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
+    </div>
+    <script src="/js/clipboard.min.js?1754747809"></script>
+    <script src="/js/perfect-scrollbar.min.js?1754747809"></script>
+    <script src="/js/perfect-scrollbar.jquery.min.js?1754747809"></script>
+    <script src="/js/jquery.sticky.js?1754747809"></script>
+    <script src="/js/featherlight.min.js?1754747809"></script>
+    <script src="/js/highlight.pack.js?1754747809"></script>
+    <script>hljs.initHighlightingOnLoad();</script>
+    <script src="/js/modernizr.custom-3.6.0.js?1754747809"></script>
+    <script src="/js/learn.js?1754747809"></script>
+    <script src="/js/hugo-learn.js?1754747809"></script>
+
+    <link href="/mermaid/mermaid.css?1754747809" rel="stylesheet" />
+    <script src="/mermaid/mermaid.js?1754747809"></script>
+    <script>
+        mermaid.initialize({ startOnLoad: true });
+    </script>
+    <script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+
+  ga('create', 'UA-158079754-2', 'auto');
+  ga('send', 'pageview');
+
+</script>
+  </body>
+</html>

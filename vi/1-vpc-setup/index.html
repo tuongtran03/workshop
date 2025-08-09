@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="vi" class="js csstransforms3d">
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="Hugo 0.147.9">
+    <meta name="description" content="">
+<meta name="author" content="journeyoftheaverageguy@gmail.com">
+
+    <link rel="icon" href="/images/favicon.png" type="image/png">
+
+    <title>Thiết lập và Cấu hình VPC :: AWS VPC Workshop - Tối ưu hóa Network và Quản lý Chi phí</title>
+
+    
+    <link href="/css/nucleus.css?1754747809" rel="stylesheet">
+    <link href="/css/fontawesome-all.min.css?1754747809" rel="stylesheet">
+    <link href="/css/hybrid.css?1754747809" rel="stylesheet">
+    <link href="/css/featherlight.min.css?1754747809" rel="stylesheet">
+    <link href="/css/perfect-scrollbar.min.css?1754747809" rel="stylesheet">
+    <link href="/css/auto-complete.css?1754747809" rel="stylesheet">
+    <link href="/css/atom-one-dark-reasonable.css?1754747809" rel="stylesheet">
+    <link href="/css/theme.css?1754747809" rel="stylesheet">
+    <link href="/css/hugo-theme.css?1754747809" rel="stylesheet">
+    
+    <link href="/css/theme-workshop.css?1754747809" rel="stylesheet">
+    
+    
+
+    <script src="/js/jquery-3.3.1.min.js?1754747809"></script>
+
+    <style>
+      :root #header + #content > #left > #rlblock_left{
+          display:none !important;
+      }
+      
+    </style>
+    
+  </head>
+  <body class="" data-url="/vi/1-vpc-setup/">
+    <nav id="sidebar" class="showVisitedLinks">
+
+
+
+  <div id="header-wrapper">
+    <div id="header">
+      <a id="logo" href="/">
+
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 30" width="30%"><defs><style>.cls-1{fill:#fff;}.cls-2{fill:#f90;fill-rule:evenodd;}</style></defs><title>AWS-Logo_White-Color</title><path class="cls-1" d="M14.09,10.85a4.7,4.7,0,0,0,.19,1.48,7.73,7.73,0,0,0,.54,1.19.77.77,0,0,1,.12.38.64.64,0,0,1-.32.49l-1,.7a.83.83,0,0,1-.44.15.69.69,0,0,1-.49-.23,3.8,3.8,0,0,1-.6-.77q-.25-.42-.51-1a6.14,6.14,0,0,1-4.89,2.3,4.54,4.54,0,0,1-3.32-1.19,4.27,4.27,0,0,1-1.22-3.2A4.28,4.28,0,0,1,3.61,7.75,6.06,6.06,0,0,1,7.69,6.46a12.47,12.47,0,0,1,1.76.13q.92.13,1.91.36V5.73a3.65,3.65,0,0,0-.79-2.66A3.81,3.81,0,0,0,7.86,2.3a7.71,7.71,0,0,0-1.79.22,12.78,12.78,0,0,0-1.79.57,4.55,4.55,0,0,1-.58.22l-.26,0q-.35,0-.35-.52V2a1.09,1.09,0,0,1,.12-.58,1.2,1.2,0,0,1,.47-.35A10.88,10.88,0,0,1,5.77.32,10.19,10.19,0,0,1,8.36,0a6,6,0,0,1,4.35,1.35,5.49,5.49,0,0,1,1.38,4.09ZM7.34,13.38a5.36,5.36,0,0,0,1.72-.31A3.63,3.63,0,0,0,10.63,12,2.62,2.62,0,0,0,11.19,11a5.63,5.63,0,0,0,.16-1.44v-.7a14.35,14.35,0,0,0-1.53-.28,12.37,12.37,0,0,0-1.56-.1,3.84,3.84,0,0,0-2.47.67A2.34,2.34,0,0,0,5,11a2.35,2.35,0,0,0,.61,1.76A2.4,2.4,0,0,0,7.34,13.38Zm13.35,1.8a1,1,0,0,1-.64-.16,1.3,1.3,0,0,1-.35-.65L15.81,1.51a3,3,0,0,1-.15-.67.36.36,0,0,1,.41-.41H17.7a1,1,0,0,1,.65.16,1.4,1.4,0,0,1,.33.65l2.79,11,2.59-11A1.17,1.17,0,0,1,24.39.6a1.1,1.1,0,0,1,.67-.16H26.4a1.1,1.1,0,0,1,.67.16,1.17,1.17,0,0,1,.32.65L30,12.39,32.88,1.25A1.39,1.39,0,0,1,33.22.6a1,1,0,0,1,.65-.16h1.54a.36.36,0,0,1,.41.41,1.36,1.36,0,0,1,0,.26,3.64,3.64,0,0,1-.12.41l-4,12.86a1.3,1.3,0,0,1-.35.65,1,1,0,0,1-.64.16H29.25a1,1,0,0,1-.67-.17,1.26,1.26,0,0,1-.32-.67L25.67,3.64,23.11,14.34a1.26,1.26,0,0,1-.32.67,1,1,0,0,1-.67.17Zm21.36.44a11.28,11.28,0,0,1-2.56-.29,7.44,7.44,0,0,1-1.92-.67,1,1,0,0,1-.61-.93v-.84q0-.52.38-.52a.9.9,0,0,1,.31.06l.42.17a8.77,8.77,0,0,0,1.83.58,9.78,9.78,0,0,0,2,.2,4.48,4.48,0,0,0,2.43-.55,1.76,1.76,0,0,0,.86-1.57,1.61,1.61,0,0,0-.45-1.16A4.29,4.29,0,0,0,43,9.22l-2.41-.76A5.15,5.15,0,0,1,38,6.78a3.94,3.94,0,0,1-.83-2.41,3.7,3.7,0,0,1,.45-1.85,4.47,4.47,0,0,1,1.19-1.37A5.27,5.27,0,0,1,40.51.29,7.4,7.4,0,0,1,42.6,0a8.87,8.87,0,0,1,1.12.07q.57.07,1.08.19t.95.26a4.27,4.27,0,0,1,.7.29,1.59,1.59,0,0,1,.49.41.94.94,0,0,1,.15.55v.79q0,.52-.38.52a1.76,1.76,0,0,1-.64-.2,7.74,7.74,0,0,0-3.2-.64,4.37,4.37,0,0,0-2.21.47,1.6,1.6,0,0,0-.79,1.48,1.58,1.58,0,0,0,.49,1.18,4.94,4.94,0,0,0,1.83.92L44.55,7a5.08,5.08,0,0,1,2.57,1.6A3.76,3.76,0,0,1,47.9,11a4.21,4.21,0,0,1-.44,1.93,4.4,4.4,0,0,1-1.21,1.47,5.43,5.43,0,0,1-1.85.93A8.25,8.25,0,0,1,42.05,15.62Z"></path><path class="cls-2" d="M45.19,23.81C39.72,27.85,31.78,30,25,30A36.64,36.64,0,0,1,.22,20.57c-.51-.46-.06-1.09.56-.74A49.78,49.78,0,0,0,25.53,26.4,49.23,49.23,0,0,0,44.4,22.53C45.32,22.14,46.1,23.14,45.19,23.81Z"></path><path class="cls-2" d="M47.47,21.21c-.7-.9-4.63-.42-6.39-.21-.53.06-.62-.4-.14-.74,3.13-2.2,8.27-1.57,8.86-.83s-.16,5.89-3.09,8.35c-.45.38-.88.18-.68-.32C46.69,25.8,48.17,22.11,47.47,21.21Z"></path></svg>
+
+</a>
+
+    </div>
+    
+        <div class="searchbox">
+    <label for="search-by"><i class="fas fa-search"></i></label>
+    <input data-search-input id="search-by" type="search" placeholder="Search...">
+    <span data-search-clear=""><i class="fas fa-times"></i></span>
+</div>
+
+
+
+    
+
+<script type="text/javascript" src="/js/lunr.min.js?1754747809"></script>
+<script type="text/javascript" src="/js/auto-complete.js?1754747809"></script>
+<script type="text/javascript">
+    var baseurl = "\/\/localhost:1313\/\/vi";
+</script>
+<script type="text/javascript" src="/js/search.js?1754747809"></script>
+
+    
+  </div>
+
+    <div class="highlightable">
+    <ul class="topics">
+
+        
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/1-vpc-setup/" title="Thiết lập và Cấu hình VPC" class="dd-item 
+        
+        active
+        
+        ">
+      <a href="/vi/1-vpc-setup/">
+           <b> 1. </b> Thiết lập và Cấu hình VPC
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/2-flow-logs/" title="VPC Flow Logs và CloudWatch Monitoring" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/vi/2-flow-logs/">
+           <b> 2. </b> VPC Flow Logs và CloudWatch Monitoring
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/3-routing-optimization/" title="Tối ưu hóa Routing và Transit Gateway" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/vi/3-routing-optimization/">
+           <b> 3. </b> Tối ưu hóa Routing và Transit Gateway
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/4-bandwidth-monitoring/" title="Giám sát Băng thông và Tối ưu hóa Hiệu suất" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/vi/4-bandwidth-monitoring/">
+           <b> 4. </b> Giám sát Băng thông và Tối ưu hóa Hiệu suất
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/5-cost-modeling/" title="Mô hình hóa Chi phí và Tự động hóa Tối ưu hóa" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/vi/5-cost-modeling/">
+           <b> 5. </b> Mô hình hóa Chi phí và Tự động hóa Tối ưu hóa
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/6-summary/" title="Tóm tắt Workshop" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/vi/6-summary/">
+           <b> 6. </b> Tóm tắt Workshop
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/7-clean-up/" title="Dọn dẹp Tài nguyên" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/vi/7-clean-up/">
+           <b> 7. </b> Dọn dẹp Tài nguyên
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
+         
+    </ul>
+
+    
+    
+      <section id="shortcuts">
+        <h3>More</h3>
+        <ul>
+          
+              <li> 
+                  <a class="padding" href="http://awsstudygroup.com"><i class='fab fa-aws'></i> AWS Study Group - Blog</a>
+              </li>
+          
+              <li> 
+                  <a class="padding" href="https://www.facebook.com/groups/awsstudygroupfcj"><i class='fab fa-facebook'></i> AWS Study Group - Nhóm FB</a>
+              </li>
+          
+        </ul>
+      </section>
+    
+
+    
+    <section id="prefooter">
+      <hr/>
+      <ul>
+      
+        <li>
+          <a class="padding">
+            <i class="fas fa-language fa-fw"></i>
+          <div class="select-style">
+            <select id="select-language" onchange="location = this.value;">
+          
+          
+          
+              
+              
+                  
+                    
+                    
+                      <option id="en" value="//localhost:1313/1-vpc-setup/">English</option>
+                    
+                  
+              
+                  
+              
+          
+              
+              
+                  
+              
+                  
+                    
+                    
+                      <option id="vi" value="//localhost:1313/vi/1-vpc-setup/" selected>Tiếng Việt</option>
+                    
+                  
+              
+          
+        </select>
+        <svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+          width="255px" height="255px" viewBox="0 0 255 255" style="enable-background:new 0 0 255 255;" xml:space="preserve">
+          <g>
+            <g id="arrow-drop-down">
+              <polygon points="0,63.75 127.5,191.25 255,63.75 		" />
+            </g>
+          </g>
+        </svg>
+        </div>
+        </a>
+        </li>
+      
+      
+      
+        <li><a class="padding" href="#" data-clear-history-toggle=""><i class="fas fa-history fa-fw"></i> Clear History</a></li>
+      
+      </ul>
+    </section>
+    
+    <section id="footer">
+      <left>
+    
+     <b> Workshop</b> <br>
+    <img src="https://hitwebcounter.com/counter/counter.php?page=7830891&style=0038&nbdigits=9&type=page&initCount=0" title="Migrate" Alt="web counter"   border="0" /></a>  <br>
+     <b> <a href="https://cloudjourney.awsstudygroup.com/">Cloud Journey</a></b> <br>
+    <img src="https://hitwebcounter.com/counter/counter.php?page=7830807&style=0038&nbdigits=9&type=page&initCount=0" title="Total CLoud Journey" Alt="web counter"   border="0"   />
+     
+</left>
+<left>
+    <br>
+    <br>
+        <b> Last Updated </b> <br>
+        <i><font color=orange>26-11-2023</font></i>
+    </left>
+    <left>
+        <br>
+        <br>
+            <b> Team </b> <br>
+           
+            <i>
+                <a href="https://www.linkedin.com/in/jotaguy"  style="color:orange">Gia Hưng</a>
+        </i>
+        </left>
+
+<script async defer src="https://buttons.github.io/buttons.js"></script>
+
+    </section>
+  </div>
+</nav>
+
+
+
+
+        <section id="body">
+        <div id="overlay"></div>
+        <div class="padding highlightable">
+              
+              <div>
+                <div id="top-bar">
+                
+                
+                <div id="breadcrumbs" itemscope="" itemtype="http://data-vocabulary.org/Breadcrumb">
+                    <span id="sidebar-toggle-span">
+                        <a href="#" id="sidebar-toggle" data-sidebar-toggle="">
+                          <i class="fas fa-bars"></i>
+                        </a>
+                    </span>
+                  
+                  <span id="toc-menu"><i class="fas fa-list-alt"></i></span>
+                  
+                  <span class="links">
+                 
+                 
+                    
+          
+          
+            
+            
+          
+          
+            <a href='/vi/'>AWS VPC Workshop - Tối ưu hóa Network và Quản lý Chi phí</a> > Thiết lập và Cấu hình VPC
+          
+        
+          
+        
+                 
+                  </span>
+                </div>
+                
+                    <div class="progress">
+    <div class="wrapper">
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#thiết-lập-và-cấu-hình-vpc">Thiết lập và Cấu hình VPC</a>
+      <ul>
+        <li><a href="#mục-tiêu-học-tập">Mục tiêu học tập</a></li>
+        <li><a href="#tổng-quan-kiến-trúc">Tổng quan Kiến trúc</a></li>
+        <li><a href="#điều-kiện-tiên-quyết">Điều kiện tiên quyết</a></li>
+        <li><a href="#thời-gian-hoàn-thành">Thời gian hoàn thành</a></li>
+        <li><a href="#bước-1-tạo-vpc">Bước 1: Tạo VPC</a></li>
+        <li><a href="#bước-2-tạo-mạng-con">Bước 2: Tạo Mạng Con</a></li>
+        <li><a href="#bước-3-tạo-và-cấu-hình-internet-gateway">Bước 3: Tạo và Cấu hình Internet Gateway</a></li>
+        <li><a href="#bước-4-tạo-route-tables">Bước 4: Tạo Route Tables</a></li>
+        <li><a href="#bước-5-cấu-hình-routes">Bước 5: Cấu hình Routes</a></li>
+        <li><a href="#bước-6-associate-subnets-với-route-tables">Bước 6: Associate Subnets với Route Tables</a></li>
+        <li><a href="#bước-7-tạo-nat-gateway-optional">Bước 7: Tạo NAT Gateway (Optional)</a></li>
+        <li><a href="#bước-8-xác-minh-thiết-lập">Bước 8: Xác minh Thiết lập</a></li>
+        <li><a href="#-checkpoint">📋 Checkpoint</a></li>
+        <li><a href="#troubleshooting">Troubleshooting</a></li>
+        <li><a href="#architecture-hoàn-thành">Architecture hoàn thành</a></li>
+        <li><a href="#bước-tiếp-theo">Bước tiếp theo</a></li>
+        <li><a href="#tài-liệu-tham-khảo">Tài liệu tham khảo</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+    </div>
+</div>
+
+                
+              </div>
+            </div>
+            
+        <div id="head-tags">
+        
+        </div>
+        
+        <div id="body-inner">
+          
+            <h1>
+              
+              Thiết lập và Cấu hình VPC
+            </h1>
+          
+
+        
+
+
+
+	<h2 id="thiết-lập-và-cấu-hình-vpc">Thiết lập và Cấu hình VPC</h2>
+<p>Trong module này, bạn sẽ tạo hạ tầng VPC nền tảng để phục vụ như là xương sống cho các tài nguyên AWS của bạn. Bao gồm thiết lập các mạng con, cổng internet, và bảng định tuyến theo các thực tiễn tốt nhất của AWS.</p>
+<h3 id="mục-tiêu-học-tập">Mục tiêu học tập</h3>
+<p>Khi kết thúc module này, bạn sẽ có thể:</p>
+<ul>
+<li>Thiết kế kiến trúc VPC có khả năng mở rộng</li>
+<li>Tạo các mạng con công cộng và riêng tư trên nhiều Vùng Sẵn sàng</li>
+<li>Cấu hình Cổng Internet và Cổng NAT cho kết nối internet</li>
+<li>Thiết lập bảng định tuyến và nhóm bảo mật phù hợp</li>
+<li>Hiểu các khái niệm cơ bản về VPC networking</li>
+</ul>
+<h3 id="tổng-quan-kiến-trúc">Tổng quan Kiến trúc</h3>
+<p>Chúng ta sẽ tạo một VPC sẵn sàng cho production với các thành phần sau:</p>
+<p><strong>Các thành phần chúng ta sẽ tạo:</strong></p>
+<ul>
+<li><strong>VPC</strong>: Mạng ảo được dành riêng cho tài khoản AWS của bạn</li>
+<li><strong>Mạng Con Công cộng</strong>: Cho các tài nguyên cần truy cập internet trực tiếp</li>
+<li><strong>Mạng Con Riêng tư</strong>: Cho các tài nguyên backend cần bảo mật bổ sung</li>
+<li><strong>Cổng Internet</strong>: Cho phép giao tiếp giữa VPC và internet</li>
+<li><strong>Cổng NAT</strong>: Cho phép các tài nguyên trong mạng con riêng tư truy cập internet</li>
+<li><strong>Bảng Định tuyến</strong>: Kiểm soát định tuyến lưu lượng trong VPC</li>
+<li><strong>Nhóm Bảo mật</strong>: Tường lửa ảo cho các phiên bản EC2</li>
+</ul>
+<h3 id="điều-kiện-tiên-quyết">Điều kiện tiên quyết</h3>
+<ul>
+<li>Tài khoản AWS với quyền quản trị</li>
+<li>Hiểu biết cơ bản về địa chỉ IP và ký hiệu CIDR</li>
+<li>Quen thuộc với việc điều hướng AWS Console</li>
+</ul>
+<h3 id="thời-gian-hoàn-thành">Thời gian hoàn thành</h3>
+<p><strong>Thời gian ước tính:</strong> 30-45 phút</p>
+<hr>
+<h3 id="bước-1-tạo-vpc">Bước 1: Tạo VPC</h3>
+<ol>
+<li>
+<p><strong>Mở VPC Console</strong></p>
+<ul>
+<li>Điều hướng đến <a href="https://console.aws.amazon.com/vpc/">VPC Console</a></li>
+<li>Đảm bảo bạn đang ở khu vực AWS mong muốn</li>
+<li>Click <strong>&ldquo;Create VPC&rdquo;</strong></li>
+</ul>
+</li>
+<li>
+<p><strong>Cấu hình VPC</strong></p>
+<ul>
+<li>Chọn <strong>&ldquo;VPC only&rdquo;</strong> để có control hoàn toàn về configuration</li>
+<li><strong>Name tag</strong>: <code>Workshop-VPC</code></li>
+<li><strong>IPv4 CIDR block</strong>: <code>10.0.0.0/16</code></li>
+<li><strong>IPv6 CIDR block</strong>: No IPv6 CIDR block</li>
+<li><strong>Tenancy</strong>: Default</li>
+<li>Click <strong>&ldquo;Create VPC&rdquo;</strong></li>
+</ul>
+</li>
+</ol>
+
+<div class="notices info" ><p>CIDR block <code>10.0.0.0/16</code> cung cấp 65,536 địa chỉ IP, phù hợp cho hầu hết các workshops và triển khai nhỏ đến trung bình.</p>
+</div>
+
+<h3 id="bước-2-tạo-mạng-con">Bước 2: Tạo Mạng Con</h3>
+<p>Chúng ta sẽ tạo 4 mạng con trên 2 Vùng Sẵn sàng:</p>
+<p><strong>Mạng Con Công cộng:</strong></p>
+<ul>
+<li><strong>Mạng Con Công cộng 1</strong>: <code>10.0.1.0/24</code> trong AZ-a</li>
+<li><strong>Mạng Con Công cộng 2</strong>: <code>10.0.2.0/24</code> trong AZ-b</li>
+</ul>
+<p><strong>Mạng Con Riêng tư:</strong></p>
+<ul>
+<li><strong>Mạng Con Riêng tư 1</strong>: <code>10.0.11.0/24</code> trong AZ-a</li>
+<li><strong>Mạng Con Riêng tư 2</strong>: <code>10.0.12.0/24</code> trong AZ-b</li>
+</ul>
+<ol>
+<li>
+<p><strong>Tạo Mạng Con Công cộng 1:</strong></p>
+<ul>
+<li>Trong VPC Console, chọn <strong>&ldquo;Subnets&rdquo;</strong> từ sidebar</li>
+<li>Click <strong>&ldquo;Create subnet&rdquo;</strong></li>
+<li>Chọn VPC <code>Workshop-VPC</code> vừa tạo</li>
+<li><strong>Subnet name</strong>: <code>Public-Subnet-1</code></li>
+<li><strong>Availability Zone</strong>: Chọn AZ đầu tiên (vd: us-east-1a)</li>
+<li><strong>IPv4 CIDR block</strong>: <code>10.0.1.0/24</code></li>
+<li>Click <strong>&ldquo;Create subnet&rdquo;</strong></li>
+</ul>
+</li>
+<li>
+<p><strong>Lặp lại cho các subnets còn lại:</strong></p>
+<ul>
+<li>Tạo Public Subnet 2: <code>10.0.2.0/24</code> trong AZ khác</li>
+<li>Tạo Private Subnet 1: <code>10.0.11.0/24</code> trong AZ đầu tiên</li>
+<li>Tạo Private Subnet 2: <code>10.0.12.0/24</code> trong AZ thứ hai</li>
+</ul>
+</li>
+</ol>
+<h3 id="bước-3-tạo-và-cấu-hình-internet-gateway">Bước 3: Tạo và Cấu hình Internet Gateway</h3>
+<ol>
+<li>
+<p><strong>Tạo Internet Gateway:</strong></p>
+<ul>
+<li>Trong VPC Console, chọn <strong>&ldquo;Internet Gateways&rdquo;</strong> từ sidebar</li>
+<li>Click <strong>&ldquo;Create internet gateway&rdquo;</strong></li>
+<li><strong>Name tag</strong>: <code>Workshop-IGW</code></li>
+<li>Click <strong>&ldquo;Create internet gateway&rdquo;</strong></li>
+</ul>
+</li>
+<li>
+<p><strong>Attach Internet Gateway vào VPC:</strong></p>
+<ul>
+<li>Sau khi tạo xong, click <strong>&ldquo;Actions&rdquo;</strong> → <strong>&ldquo;Attach to VPC&rdquo;</strong></li>
+<li>Chọn VPC <code>Workshop-VPC</code></li>
+<li>Click <strong>&ldquo;Attach internet gateway&rdquo;</strong></li>
+</ul>
+</li>
+</ol>
+<h3 id="bước-4-tạo-route-tables">Bước 4: Tạo Route Tables</h3>
+<ol>
+<li>
+<p><strong>Tạo Public Route Table:</strong></p>
+<ul>
+<li>Trong VPC Console, chọn <strong>&ldquo;Route Tables&rdquo;</strong> từ sidebar</li>
+<li>Click <strong>&ldquo;Create route table&rdquo;</strong></li>
+<li><strong>Name tag</strong>: <code>Public-RT</code></li>
+<li><strong>VPC</strong>: Chọn <code>Workshop-VPC</code></li>
+<li>Click <strong>&ldquo;Create route table&rdquo;</strong></li>
+</ul>
+</li>
+<li>
+<p><strong>Tạo Private Route Table:</strong></p>
+<ul>
+<li><strong>Name tag</strong>: <code>Private-RT</code></li>
+<li><strong>VPC</strong>: <code>Workshop-VPC</code></li>
+</ul>
+</li>
+</ol>
+<h3 id="bước-5-cấu-hình-routes">Bước 5: Cấu hình Routes</h3>
+<ol>
+<li><strong>Cấu hình Public Route Table:</strong>
+<ul>
+<li>Chọn <code>Public-RT</code> route table</li>
+<li>Click tab <strong>&ldquo;Routes&rdquo;</strong> → <strong>&ldquo;Edit routes&rdquo;</strong></li>
+<li>Click <strong>&ldquo;Add route&rdquo;</strong></li>
+<li><strong>Destination</strong>: <code>0.0.0.0/0</code></li>
+<li><strong>Target</strong>: Internet Gateway → chọn <code>Workshop-IGW</code></li>
+<li>Click <strong>&ldquo;Save changes&rdquo;</strong></li>
+</ul>
+</li>
+</ol>
+<h3 id="bước-6-associate-subnets-với-route-tables">Bước 6: Associate Subnets với Route Tables</h3>
+<ol>
+<li>
+<p><strong>Gán Public Subnets:</strong></p>
+<ul>
+<li>Chọn <code>Public-RT</code></li>
+<li>Click tab <strong>&ldquo;Subnet associations&rdquo;</strong> → <strong>&ldquo;Edit subnet associations&rdquo;</strong></li>
+<li>Check các public subnets (10.0.1.0/24 và 10.0.2.0/24)</li>
+<li>Click <strong>&ldquo;Save associations&rdquo;</strong></li>
+</ul>
+</li>
+<li>
+<p><strong>Gán Private Subnets:</strong></p>
+<ul>
+<li>Chọn <code>Private-RT</code></li>
+<li>Click tab <strong>&ldquo;Subnet associations&rdquo;</strong> → <strong>&ldquo;Edit subnet associations&rdquo;</strong></li>
+<li>Check các private subnets (10.0.11.0/24 và 10.0.12.0/24)</li>
+<li>Click <strong>&ldquo;Save associations&rdquo;</strong></li>
+</ul>
+</li>
+</ol>
+<h3 id="bước-7-tạo-nat-gateway-optional">Bước 7: Tạo NAT Gateway (Optional)</h3>
+<p>Để cho phép private subnets truy cập internet:</p>
+<ol>
+<li>
+<p><strong>Tạo NAT Gateway:</strong></p>
+<ul>
+<li>Trong VPC Console, chọn <strong>&ldquo;NAT Gateways&rdquo;</strong></li>
+<li>Click <strong>&ldquo;Create NAT Gateway&rdquo;</strong></li>
+<li><strong>Name</strong>: <code>Workshop-NAT</code></li>
+<li><strong>Subnet</strong>: Chọn một public subnet</li>
+<li><strong>Connectivity type</strong>: Public</li>
+<li><strong>Elastic IP allocation</strong>: Click <strong>&ldquo;Allocate Elastic IP&rdquo;</strong></li>
+<li>Click <strong>&ldquo;Create NAT Gateway&rdquo;</strong></li>
+</ul>
+</li>
+<li>
+<p><strong>Cập nhật Private Route Table:</strong></p>
+<ul>
+<li>Chọn <code>Private-RT</code></li>
+<li>Click <strong>&ldquo;Edit routes&rdquo;</strong> → <strong>&ldquo;Add route&rdquo;</strong></li>
+<li><strong>Destination</strong>: <code>0.0.0.0/0</code></li>
+<li><strong>Target</strong>: NAT Gateway → chọn <code>Workshop-NAT</code></li>
+<li>Click <strong>&ldquo;Save changes&rdquo;</strong></li>
+</ul>
+</li>
+</ol>
+<h3 id="bước-8-xác-minh-thiết-lập">Bước 8: Xác minh Thiết lập</h3>
+<p>Kiểm tra các thành phần đã được tạo:</p>
+<ol>
+<li>
+<p><strong>VPC Components:</strong></p>
+<ul>
+<li>✅ 1 VPC với CIDR <code>10.0.0.0/16</code></li>
+<li>✅ 1 Internet Gateway đã attach vào VPC</li>
+<li>✅ 4 Subnets (2 public, 2 private)</li>
+<li>✅ 2 Route Tables (Public-RT, Private-RT)</li>
+<li>✅ 1 NAT Gateway (optional)</li>
+</ul>
+</li>
+<li>
+<p><strong>Route Configurations:</strong></p>
+<ul>
+<li>Public Route Table có route <code>0.0.0.0/0</code> → Internet Gateway</li>
+<li>Private Route Table có route <code>0.0.0.0/0</code> → NAT Gateway (nếu có)</li>
+<li>Subnets được associate với đúng route tables</li>
+</ul>
+</li>
+</ol>
+
+<div class="notices tip" ><p>Sử dụng VPC Wizard để tạo nhanh, hoặc thiết lập thủ công để hiểu rõ từng component.</p>
+</div>
+
+
+<div class="notices warning" ><p><strong>Chi phí:</strong> NAT Gateway tính phí theo giờ và data transfer. Trong lab environment, có thể skip bước này.</p>
+</div>
+
+<hr>
+<h3 id="-checkpoint">📋 Checkpoint</h3>
+<p>✅ Tạo VPC với CIDR <code>10.0.0.0/16</code><br>
+✅ Thiết lập 4 subnets trên 2 AZ<br>
+✅ Tạo và attach Internet Gateway<br>
+✅ Cấu hình Route Tables<br>
+✅ Associate subnets với route tables<br>
+✅ (Optional) Tạo NAT Gateway</p>
+<h3 id="troubleshooting">Troubleshooting</h3>
+<p><strong>Lỗi thường gặp:</strong></p>
+<ul>
+<li><strong>Subnet không thể access internet:</strong> Kiểm tra route table và IGW attachment</li>
+<li><strong>CIDR overlap:</strong> Đảm bảo các subnet CIDR không trùng lặp</li>
+<li><strong>AZ unavailable:</strong> Chọn AZ khác nếu cần</li>
+</ul>
+<h3 id="architecture-hoàn-thành">Architecture hoàn thành</h3>
+<pre tabindex="0"><code>Workshop-VPC (10.0.0.0/16)
+├── Public Subnet 1 (10.0.1.0/24) - AZ-a
+├── Public Subnet 2 (10.0.2.0/24) - AZ-b  
+├── Private Subnet 1 (10.0.11.0/24) - AZ-a
+├── Private Subnet 2 (10.0.12.0/24) - AZ-b
+├── Internet Gateway (Workshop-IGW)
+├── NAT Gateway (Workshop-NAT) - Optional
+├── Public Route Table → Internet Gateway
+└── Private Route Table → NAT Gateway
+</code></pre><h3 id="bước-tiếp-theo">Bước tiếp theo</h3>
+<p>Chuyển sang <a href="/vi/2-flow-logs/">Module 2: VPC Flow Logs</a> để triển khai monitoring và logging.</p>
+<hr>
+<h3 id="tài-liệu-tham-khảo">Tài liệu tham khảo</h3>
+<ul>
+<li><a href="https://docs.aws.amazon.com/vpc/latest/userguide/">AWS VPC User Guide</a></li>
+<li><a href="https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-best-practices.html">VPC Best Practices</a></li>
+<li><a href="https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Subnets.html">CIDR Planning Guide</a></li>
+</ul>
+
+
+
+
+
+<footer class=" footline" >
+	
+</footer>
+
+        
+        </div> 
+        
+
+      </div>
+
+    <div id="navigation">
+        
+        
+        
+        
+            
+            
+                
+                    
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                        
+                        
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+        
+        
+
+
+	 
+	 
+		
+			<a class="nav nav-prev" href="/vi/" title="AWS VPC Workshop - Tối ưu hóa Network và Quản lý Chi phí"> <i class="fa fa-chevron-left"></i></a>
+		
+		
+			<a class="nav nav-next" href="/vi/2-flow-logs/" title="VPC Flow Logs và CloudWatch Monitoring" style="margin-right: 0px;"><i class="fa fa-chevron-right"></i></a>
+		
+	
+    </div>
+
+    </section>
+    
+    <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
+      <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
+    </div>
+    <script src="/js/clipboard.min.js?1754747809"></script>
+    <script src="/js/perfect-scrollbar.min.js?1754747809"></script>
+    <script src="/js/perfect-scrollbar.jquery.min.js?1754747809"></script>
+    <script src="/js/jquery.sticky.js?1754747809"></script>
+    <script src="/js/featherlight.min.js?1754747809"></script>
+    <script src="/js/highlight.pack.js?1754747809"></script>
+    <script>hljs.initHighlightingOnLoad();</script>
+    <script src="/js/modernizr.custom-3.6.0.js?1754747809"></script>
+    <script src="/js/learn.js?1754747809"></script>
+    <script src="/js/hugo-learn.js?1754747809"></script>
+
+    <link href="/mermaid/mermaid.css?1754747809" rel="stylesheet" />
+    <script src="/mermaid/mermaid.js?1754747809"></script>
+    <script>
+        mermaid.initialize({ startOnLoad: true });
+    </script>
+    <script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+
+  ga('create', 'UA-158079754-2', 'auto');
+  ga('send', 'pageview');
+
+</script>
+  </body>
+</html>

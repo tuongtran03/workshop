@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="vi" class="js csstransforms3d">
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="Hugo 0.147.9">
+    <meta name="description" content="">
+<meta name="author" content="journeyoftheaverageguy@gmail.com">
+
+    <link rel="icon" href="/images/favicon.png" type="image/png">
+
+    <title>Dọn dẹp Tài nguyên :: AWS VPC Workshop - Tối ưu hóa Network và Quản lý Chi phí</title>
+
+    
+    <link href="/css/nucleus.css?1754747809" rel="stylesheet">
+    <link href="/css/fontawesome-all.min.css?1754747809" rel="stylesheet">
+    <link href="/css/hybrid.css?1754747809" rel="stylesheet">
+    <link href="/css/featherlight.min.css?1754747809" rel="stylesheet">
+    <link href="/css/perfect-scrollbar.min.css?1754747809" rel="stylesheet">
+    <link href="/css/auto-complete.css?1754747809" rel="stylesheet">
+    <link href="/css/atom-one-dark-reasonable.css?1754747809" rel="stylesheet">
+    <link href="/css/theme.css?1754747809" rel="stylesheet">
+    <link href="/css/hugo-theme.css?1754747809" rel="stylesheet">
+    
+    <link href="/css/theme-workshop.css?1754747809" rel="stylesheet">
+    
+    
+
+    <script src="/js/jquery-3.3.1.min.js?1754747809"></script>
+
+    <style>
+      :root #header + #content > #left > #rlblock_left{
+          display:none !important;
+      }
+      
+    </style>
+    
+  </head>
+  <body class="" data-url="/vi/7-clean-up/">
+    <nav id="sidebar" class="showVisitedLinks">
+
+
+
+  <div id="header-wrapper">
+    <div id="header">
+      <a id="logo" href="/">
+
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 30" width="30%"><defs><style>.cls-1{fill:#fff;}.cls-2{fill:#f90;fill-rule:evenodd;}</style></defs><title>AWS-Logo_White-Color</title><path class="cls-1" d="M14.09,10.85a4.7,4.7,0,0,0,.19,1.48,7.73,7.73,0,0,0,.54,1.19.77.77,0,0,1,.12.38.64.64,0,0,1-.32.49l-1,.7a.83.83,0,0,1-.44.15.69.69,0,0,1-.49-.23,3.8,3.8,0,0,1-.6-.77q-.25-.42-.51-1a6.14,6.14,0,0,1-4.89,2.3,4.54,4.54,0,0,1-3.32-1.19,4.27,4.27,0,0,1-1.22-3.2A4.28,4.28,0,0,1,3.61,7.75,6.06,6.06,0,0,1,7.69,6.46a12.47,12.47,0,0,1,1.76.13q.92.13,1.91.36V5.73a3.65,3.65,0,0,0-.79-2.66A3.81,3.81,0,0,0,7.86,2.3a7.71,7.71,0,0,0-1.79.22,12.78,12.78,0,0,0-1.79.57,4.55,4.55,0,0,1-.58.22l-.26,0q-.35,0-.35-.52V2a1.09,1.09,0,0,1,.12-.58,1.2,1.2,0,0,1,.47-.35A10.88,10.88,0,0,1,5.77.32,10.19,10.19,0,0,1,8.36,0a6,6,0,0,1,4.35,1.35,5.49,5.49,0,0,1,1.38,4.09ZM7.34,13.38a5.36,5.36,0,0,0,1.72-.31A3.63,3.63,0,0,0,10.63,12,2.62,2.62,0,0,0,11.19,11a5.63,5.63,0,0,0,.16-1.44v-.7a14.35,14.35,0,0,0-1.53-.28,12.37,12.37,0,0,0-1.56-.1,3.84,3.84,0,0,0-2.47.67A2.34,2.34,0,0,0,5,11a2.35,2.35,0,0,0,.61,1.76A2.4,2.4,0,0,0,7.34,13.38Zm13.35,1.8a1,1,0,0,1-.64-.16,1.3,1.3,0,0,1-.35-.65L15.81,1.51a3,3,0,0,1-.15-.67.36.36,0,0,1,.41-.41H17.7a1,1,0,0,1,.65.16,1.4,1.4,0,0,1,.33.65l2.79,11,2.59-11A1.17,1.17,0,0,1,24.39.6a1.1,1.1,0,0,1,.67-.16H26.4a1.1,1.1,0,0,1,.67.16,1.17,1.17,0,0,1,.32.65L30,12.39,32.88,1.25A1.39,1.39,0,0,1,33.22.6a1,1,0,0,1,.65-.16h1.54a.36.36,0,0,1,.41.41,1.36,1.36,0,0,1,0,.26,3.64,3.64,0,0,1-.12.41l-4,12.86a1.3,1.3,0,0,1-.35.65,1,1,0,0,1-.64.16H29.25a1,1,0,0,1-.67-.17,1.26,1.26,0,0,1-.32-.67L25.67,3.64,23.11,14.34a1.26,1.26,0,0,1-.32.67,1,1,0,0,1-.67.17Zm21.36.44a11.28,11.28,0,0,1-2.56-.29,7.44,7.44,0,0,1-1.92-.67,1,1,0,0,1-.61-.93v-.84q0-.52.38-.52a.9.9,0,0,1,.31.06l.42.17a8.77,8.77,0,0,0,1.83.58,9.78,9.78,0,0,0,2,.2,4.48,4.48,0,0,0,2.43-.55,1.76,1.76,0,0,0,.86-1.57,1.61,1.61,0,0,0-.45-1.16A4.29,4.29,0,0,0,43,9.22l-2.41-.76A5.15,5.15,0,0,1,38,6.78a3.94,3.94,0,0,1-.83-2.41,3.7,3.7,0,0,1,.45-1.85,4.47,4.47,0,0,1,1.19-1.37A5.27,5.27,0,0,1,40.51.29,7.4,7.4,0,0,1,42.6,0a8.87,8.87,0,0,1,1.12.07q.57.07,1.08.19t.95.26a4.27,4.27,0,0,1,.7.29,1.59,1.59,0,0,1,.49.41.94.94,0,0,1,.15.55v.79q0,.52-.38.52a1.76,1.76,0,0,1-.64-.2,7.74,7.74,0,0,0-3.2-.64,4.37,4.37,0,0,0-2.21.47,1.6,1.6,0,0,0-.79,1.48,1.58,1.58,0,0,0,.49,1.18,4.94,4.94,0,0,0,1.83.92L44.55,7a5.08,5.08,0,0,1,2.57,1.6A3.76,3.76,0,0,1,47.9,11a4.21,4.21,0,0,1-.44,1.93,4.4,4.4,0,0,1-1.21,1.47,5.43,5.43,0,0,1-1.85.93A8.25,8.25,0,0,1,42.05,15.62Z"></path><path class="cls-2" d="M45.19,23.81C39.72,27.85,31.78,30,25,30A36.64,36.64,0,0,1,.22,20.57c-.51-.46-.06-1.09.56-.74A49.78,49.78,0,0,0,25.53,26.4,49.23,49.23,0,0,0,44.4,22.53C45.32,22.14,46.1,23.14,45.19,23.81Z"></path><path class="cls-2" d="M47.47,21.21c-.7-.9-4.63-.42-6.39-.21-.53.06-.62-.4-.14-.74,3.13-2.2,8.27-1.57,8.86-.83s-.16,5.89-3.09,8.35c-.45.38-.88.18-.68-.32C46.69,25.8,48.17,22.11,47.47,21.21Z"></path></svg>
+
+</a>
+
+    </div>
+    
+        <div class="searchbox">
+    <label for="search-by"><i class="fas fa-search"></i></label>
+    <input data-search-input id="search-by" type="search" placeholder="Search...">
+    <span data-search-clear=""><i class="fas fa-times"></i></span>
+</div>
+
+
+
+    
+
+<script type="text/javascript" src="/js/lunr.min.js?1754747809"></script>
+<script type="text/javascript" src="/js/auto-complete.js?1754747809"></script>
+<script type="text/javascript">
+    var baseurl = "\/\/localhost:1313\/\/vi";
+</script>
+<script type="text/javascript" src="/js/search.js?1754747809"></script>
+
+    
+  </div>
+
+    <div class="highlightable">
+    <ul class="topics">
+
+        
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/1-vpc-setup/" title="Thiết lập và Cấu hình VPC" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/vi/1-vpc-setup/">
+           <b> 1. </b> Thiết lập và Cấu hình VPC
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/2-flow-logs/" title="VPC Flow Logs và CloudWatch Monitoring" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/vi/2-flow-logs/">
+           <b> 2. </b> VPC Flow Logs và CloudWatch Monitoring
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/3-routing-optimization/" title="Tối ưu hóa Routing và Transit Gateway" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/vi/3-routing-optimization/">
+           <b> 3. </b> Tối ưu hóa Routing và Transit Gateway
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/4-bandwidth-monitoring/" title="Giám sát Băng thông và Tối ưu hóa Hiệu suất" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/vi/4-bandwidth-monitoring/">
+           <b> 4. </b> Giám sát Băng thông và Tối ưu hóa Hiệu suất
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/5-cost-modeling/" title="Mô hình hóa Chi phí và Tự động hóa Tối ưu hóa" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/vi/5-cost-modeling/">
+           <b> 5. </b> Mô hình hóa Chi phí và Tự động hóa Tối ưu hóa
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/6-summary/" title="Tóm tắt Workshop" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/vi/6-summary/">
+           <b> 6. </b> Tóm tắt Workshop
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/7-clean-up/" title="Dọn dẹp Tài nguyên" class="dd-item 
+        
+        active
+        
+        ">
+      <a href="/vi/7-clean-up/">
+           <b> 7. </b> Dọn dẹp Tài nguyên
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
+         
+    </ul>
+
+    
+    
+      <section id="shortcuts">
+        <h3>More</h3>
+        <ul>
+          
+              <li> 
+                  <a class="padding" href="http://awsstudygroup.com"><i class='fab fa-aws'></i> AWS Study Group - Blog</a>
+              </li>
+          
+              <li> 
+                  <a class="padding" href="https://www.facebook.com/groups/awsstudygroupfcj"><i class='fab fa-facebook'></i> AWS Study Group - Nhóm FB</a>
+              </li>
+          
+        </ul>
+      </section>
+    
+
+    
+    <section id="prefooter">
+      <hr/>
+      <ul>
+      
+        <li>
+          <a class="padding">
+            <i class="fas fa-language fa-fw"></i>
+          <div class="select-style">
+            <select id="select-language" onchange="location = this.value;">
+          
+          
+          
+              
+              
+                  
+                    
+                    
+                      <option id="en" value="//localhost:1313/7-clean-up/">English</option>
+                    
+                  
+              
+                  
+              
+          
+              
+              
+                  
+              
+                  
+                    
+                    
+                      <option id="vi" value="//localhost:1313/vi/7-clean-up/" selected>Tiếng Việt</option>
+                    
+                  
+              
+          
+        </select>
+        <svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+          width="255px" height="255px" viewBox="0 0 255 255" style="enable-background:new 0 0 255 255;" xml:space="preserve">
+          <g>
+            <g id="arrow-drop-down">
+              <polygon points="0,63.75 127.5,191.25 255,63.75 		" />
+            </g>
+          </g>
+        </svg>
+        </div>
+        </a>
+        </li>
+      
+      
+      
+        <li><a class="padding" href="#" data-clear-history-toggle=""><i class="fas fa-history fa-fw"></i> Clear History</a></li>
+      
+      </ul>
+    </section>
+    
+    <section id="footer">
+      <left>
+    
+     <b> Workshop</b> <br>
+    <img src="https://hitwebcounter.com/counter/counter.php?page=7830891&style=0038&nbdigits=9&type=page&initCount=0" title="Migrate" Alt="web counter"   border="0" /></a>  <br>
+     <b> <a href="https://cloudjourney.awsstudygroup.com/">Cloud Journey</a></b> <br>
+    <img src="https://hitwebcounter.com/counter/counter.php?page=7830807&style=0038&nbdigits=9&type=page&initCount=0" title="Total CLoud Journey" Alt="web counter"   border="0"   />
+     
+</left>
+<left>
+    <br>
+    <br>
+        <b> Last Updated </b> <br>
+        <i><font color=orange>26-11-2023</font></i>
+    </left>
+    <left>
+        <br>
+        <br>
+            <b> Team </b> <br>
+           
+            <i>
+                <a href="https://www.linkedin.com/in/jotaguy"  style="color:orange">Gia Hưng</a>
+        </i>
+        </left>
+
+<script async defer src="https://buttons.github.io/buttons.js"></script>
+
+    </section>
+  </div>
+</nav>
+
+
+
+
+        <section id="body">
+        <div id="overlay"></div>
+        <div class="padding highlightable">
+              
+              <div>
+                <div id="top-bar">
+                
+                
+                <div id="breadcrumbs" itemscope="" itemtype="http://data-vocabulary.org/Breadcrumb">
+                    <span id="sidebar-toggle-span">
+                        <a href="#" id="sidebar-toggle" data-sidebar-toggle="">
+                          <i class="fas fa-bars"></i>
+                        </a>
+                    </span>
+                  
+                  <span id="toc-menu"><i class="fas fa-list-alt"></i></span>
+                  
+                  <span class="links">
+                 
+                 
+                    
+          
+          
+            
+            
+          
+          
+            <a href='/vi/'>AWS VPC Workshop - Tối ưu hóa Network và Quản lý Chi phí</a> > Dọn dẹp Tài nguyên
+          
+        
+          
+        
+                 
+                  </span>
+                </div>
+                
+                    <div class="progress">
+    <div class="wrapper">
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#dọn-dẹp-tài-nguyên">Dọn dẹp Tài nguyên</a>
+      <ul>
+        <li><a href="#ước-tính-tiết-kiệm-chi-phí">Ước tính Tiết kiệm Chi phí</a></li>
+      </ul>
+    </li>
+    <li><a href="#quy-trình-dọn-dẹp-từng-bước">Quy trình Dọn dẹp Từng bước</a>
+      <ul>
+        <li><a href="#bước-1-kết-thúc-ec2-instances">Bước 1: Kết thúc EC2 Instances</a></li>
+        <li><a href="#bước-2-xóa-load-balancers-nếu-đã-tạo">Bước 2: Xóa Load Balancers (nếu đã tạo)</a></li>
+        <li><a href="#bước-3-xóa-vpc-endpoints">Bước 3: Xóa VPC Endpoints</a></li>
+        <li><a href="#bước-4-xóa-nat-gateways">Bước 4: Xóa NAT Gateways</a></li>
+        <li><a href="#bước-5-xóa-security-groups">Bước 5: Xóa Security Groups</a></li>
+        <li><a href="#bước-6-xóa-các-tài-nguyên-cloudwatch">Bước 6: Xóa các Tài nguyên CloudWatch</a></li>
+        <li><a href="#bước-7-xóa-lambda-functions-nếu-đã-tạo">Bước 7: Xóa Lambda Functions (nếu đã tạo)</a></li>
+        <li><a href="#bước-8-xóa-network-acls-nếu-đã-sửa-đổi">Bước 8: Xóa Network ACLs (nếu đã sửa đổi)</a></li>
+        <li><a href="#bước-9-xóa-subnets">Bước 9: Xóa Subnets</a></li>
+        <li><a href="#bước-10-xóa-route-tables">Bước 10: Xóa Route Tables</a></li>
+        <li><a href="#bước-11-xóa-internet-gateway">Bước 11: Xóa Internet Gateway</a></li>
+        <li><a href="#bước-12-xóa-vpc">Bước 12: Xóa VPC</a></li>
+      </ul>
+    </li>
+    <li><a href="#xác-minh-dọn-dẹp-hoàn-tất">Xác minh Dọn dẹp Hoàn tất</a>
+      <ul>
+        <li><a href="#kiểm-tra-cuối-cùng">Kiểm tra Cuối cùng</a></li>
+        <li><a href="#lệnh-xác-minh-cli">Lệnh Xác minh CLI</a></li>
+      </ul>
+    </li>
+    <li><a href="#tóm-tắt-chi-phí-tránh-được">Tóm tắt Chi phí Tránh được</a>
+      <ul>
+        <li><a href="#bước-3-xóa-vpc-endpoints-1">Bước 3: Xóa VPC Endpoints</a></li>
+        <li><a href="#bước-4-kết-thúc-các-tài-nguyên-ec2">Bước 4: Kết thúc các Tài nguyên EC2</a></li>
+        <li><a href="#bước-5-xóa-hạ-tầng-mạng">Bước 5: Xóa Hạ tầng Mạng</a></li>
+        <li><a href="#bước-6-dọn-dẹp-các-thành-phần-vpc">Bước 6: Dọn dẹp các Thành phần VPC</a></li>
+        <li><a href="#bước-7-xóa-vpc">Bước 7: Xóa VPC</a></li>
+        <li><a href="#bước-8-dọn-dẹp-quản-lý-chi-phí">Bước 8: Dọn dẹp Quản lý Chi phí</a></li>
+        <li><a href="#xác-minh-cuối-cùng">Xác minh Cuối cùng</a></li>
+        <li><a href="#-danh-sách-kiểm-tra-dọn-dẹp">✅ Danh sách Kiểm tra Dọn dẹp</a></li>
+        <li><a href="#xác-minh-không-có-chi-phí-phát-sinh">Xác minh Không có Chi phí Phát sinh</a></li>
+        <li><a href="#tài-liệu-tham-khảo">Tài liệu Tham khảo</a></li>
+        <li><a href="#hoàn-thành-dọn-dẹp">Hoàn thành Dọn dẹp</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+    </div>
+</div>
+
+                
+              </div>
+            </div>
+            
+        <div id="head-tags">
+        
+        </div>
+        
+        <div id="body-inner">
+          
+            <h1>
+              
+              Dọn dẹp Tài nguyên
+            </h1>
+          
+
+        
+
+
+
+	<h2 id="dọn-dẹp-tài-nguyên">Dọn dẹp Tài nguyên</h2>
+<p>Để tránh phát sinh chi phí sau khi hoàn thành workshop, điều quan trọng là phải dọn dẹp đúng cách tất cả tài nguyên AWS đã tạo trong các bài tập.</p>
+
+<div class="notices warning" ><p><strong>Quan trọng</strong>: Thực hiện các bước dọn dẹp theo đúng thứ tự để tránh các vấn đề phụ thuộc. Một số tài nguyên phải được xóa trước khi xóa các tài nguyên khác do yêu cầu phụ thuộc của AWS.</p>
+</div>
+
+<h3 id="ước-tính-tiết-kiệm-chi-phí">Ước tính Tiết kiệm Chi phí</h3>
+<p>Bằng cách dọn dẹp các tài nguyên này, bạn sẽ tránh:</p>
+<ul>
+<li><strong>Phí EC2 Instance</strong>: ~$0.10-0.50 mỗi giờ tùy thuộc vào loại instance</li>
+<li><strong>Phí NAT Gateway</strong>: ~$0.045 mỗi giờ + phí xử lý dữ liệu</li>
+<li><strong>Phí VPC Endpoint</strong>: ~$0.01 mỗi giờ mỗi endpoint</li>
+<li><strong>Lưu trữ CloudWatch Log</strong>: ~$0.50 mỗi GB mỗi tháng</li>
+<li><strong>Phí Elastic IP</strong>: ~$0.005 mỗi giờ cho IP không sử dụng</li>
+</ul>
+<hr>
+<h2 id="quy-trình-dọn-dẹp-từng-bước">Quy trình Dọn dẹp Từng bước</h2>
+<h3 id="bước-1-kết-thúc-ec2-instances">Bước 1: Kết thúc EC2 Instances</h3>
+<p><strong>1.1 Dừng và Kết thúc Test Instances:</strong></p>
+<p>Điều hướng đến <strong>EC2 Dashboard &gt; Instances</strong>:</p>
+<ol>
+<li>Chọn tất cả test instances đã tạo trong workshop</li>
+<li><strong>Actions</strong> &gt; <strong>Instance State</strong> &gt; <strong>Stop</strong> (chờ instances dừng)</li>
+<li><strong>Actions</strong> &gt; <strong>Instance State</strong> &gt; <strong>Terminate</strong></li>
+<li>Xác nhận terminate bằng cách gõ &ldquo;terminate&rdquo; khi được nhắc</li>
+</ol>
+<p><strong>Phương pháp CLI:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># Liệt kê instances trong VPC của bạn</span>
+</span></span><span style="display:flex;"><span>aws ec2 describe-instances --filters Name<span style="color:#f92672">=</span>vpc-id,Values<span style="color:#f92672">=</span>vpc-12345678 --query <span style="color:#e6db74">&#39;Reservations[*].Instances[*].[InstanceId,State.Name]&#39;</span> --output table
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Terminate các instances cụ thể</span>
+</span></span><span style="display:flex;"><span>aws ec2 terminate-instances --instance-ids i-1234567890abcdef0 i-0987654321fedcba0
+</span></span></code></pre></div><p><strong>1.2 Chờ Termination:</strong></p>
+<ul>
+<li>Chờ cho đến khi tất cả instances hiển thị trạng thái &ldquo;terminated&rdquo;</li>
+<li>Quá trình này có thể mất 2-3 phút</li>
+</ul>
+<h3 id="bước-2-xóa-load-balancers-nếu-đã-tạo">Bước 2: Xóa Load Balancers (nếu đã tạo)</h3>
+<p><strong>2.1 Application/Network Load Balancers:</strong></p>
+<ol>
+<li>Điều hướng đến <strong>EC2 &gt; Load Balancers</strong></li>
+<li>Chọn load balancers đã tạo trong workshop</li>
+<li><strong>Actions</strong> &gt; <strong>Delete</strong></li>
+<li>Xác nhận xóa</li>
+</ol>
+<p><strong>CLI Method:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># Liệt kê load balancers</span>
+</span></span><span style="display:flex;"><span>aws elbv2 describe-load-balancers
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Xóa load balancer</span>
+</span></span><span style="display:flex;"><span>aws elbv2 delete-load-balancer --load-balancer-arn arn:aws:elasticloadbalancing:region:account:loadbalancer/app/my-load-balancer/1234567890123456
+</span></span></code></pre></div><h3 id="bước-3-xóa-vpc-endpoints">Bước 3: Xóa VPC Endpoints</h3>
+<p><strong>3.1 Xóa Gateway và Interface Endpoints:</strong></p>
+<ol>
+<li>Điều hướng đến <strong>VPC &gt; Endpoints</strong></li>
+<li>Chọn tất cả endpoints đã tạo</li>
+<li><strong>Actions</strong> &gt; <strong>Delete VPC endpoint</strong></li>
+<li>Xác nhận xóa</li>
+</ol>
+<p><strong>CLI Method:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># Liệt kê VPC endpoints</span>
+</span></span><span style="display:flex;"><span>aws ec2 describe-vpc-endpoints --filters Name<span style="color:#f92672">=</span>vpc-id,Values<span style="color:#f92672">=</span>vpc-12345678
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Xóa endpoint</span>
+</span></span><span style="display:flex;"><span>aws ec2 delete-vpc-endpoint --vpc-endpoint-id vpce-12345678
+</span></span></code></pre></div><p><strong>3.2 Chờ Endpoint Deletion:</strong></p>
+<ul>
+<li>Endpoints có thể mất vài phút để xóa hoàn toàn</li>
+<li>Đợi trước khi tiếp tục với các bước khác</li>
+</ul>
+<p><strong>Phí tránh được:</strong> ~$0.01/giờ mỗi interface endpoint</p>
+<h3 id="bước-4-xóa-nat-gateways">Bước 4: Xóa NAT Gateways</h3>
+<p><strong>4.1 Xóa NAT Gateway:</strong></p>
+<ol>
+<li>Điều hướng đến <strong>VPC &gt; NAT Gateways</strong></li>
+<li>Chọn NAT gateway được tạo trong workshop</li>
+<li><strong>Actions</strong> &gt; <strong>Delete NAT gateway</strong></li>
+<li>Xác nhận xóa</li>
+</ol>
+<p><strong>CLI Method:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># Liệt kê NAT gateways</span>
+</span></span><span style="display:flex;"><span>aws ec2 describe-nat-gateways --filter Name<span style="color:#f92672">=</span>vpc-id,Values<span style="color:#f92672">=</span>vpc-12345678
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Xóa NAT gateway</span>
+</span></span><span style="display:flex;"><span>aws ec2 delete-nat-gateway --nat-gateway-id nat-12345678
+</span></span></code></pre></div><p><strong>4.2 Giải phóng Elastic IP:</strong>
+NAT Gateway sử dụng Elastic IP, phải giải phóng sau khi xóa NAT Gateway:</p>
+<ol>
+<li>Điều hướng đến <strong>EC2 &gt; Elastic IPs</strong></li>
+<li>Chọn EIP được sử dụng bởi NAT Gateway</li>
+<li><strong>Actions</strong> &gt; <strong>Release Elastic IP address</strong></li>
+</ol>
+<p><strong>CLI Method:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># Liệt kê Elastic IPs</span>
+</span></span><span style="display:flex;"><span>aws ec2 describe-addresses
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Giải phóng EIP</span>
+</span></span><span style="display:flex;"><span>aws ec2 release-address --allocation-id eipalloc-12345678
+</span></span></code></pre></div><p><strong>Phí tránh được:</strong> ~$0.045/giờ + phí xử lý dữ liệu</p>
+<h3 id="bước-5-xóa-security-groups">Bước 5: Xóa Security Groups</h3>
+<p><strong>5.1 Xóa Custom Security Groups:</strong></p>
+
+<div class="notices info" ><p><strong>Lưu ý</strong>: Không thể xóa default security group. Chỉ xóa các security groups tùy chỉnh đã tạo.</p>
+</div>
+
+<ol>
+<li>Điều hướng đến <strong>EC2 &gt; Security Groups</strong></li>
+<li>Chọn các security groups tùy chỉnh (không phải default)</li>
+<li><strong>Actions</strong> &gt; <strong>Delete security groups</strong></li>
+</ol>
+<p><strong>CLI Method:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># Liệt kê security groups không phải default</span>
+</span></span><span style="display:flex;"><span>aws ec2 describe-security-groups --filters Name<span style="color:#f92672">=</span>vpc-id,Values<span style="color:#f92672">=</span>vpc-12345678 Name<span style="color:#f92672">=</span>group-name,Values<span style="color:#f92672">=</span>!default --query <span style="color:#e6db74">&#39;SecurityGroups[*].[GroupId,GroupName]&#39;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Xóa security group</span>
+</span></span><span style="display:flex;"><span>aws ec2 delete-security-group --group-id sg-12345678
+</span></span></code></pre></div><h3 id="bước-6-xóa-các-tài-nguyên-cloudwatch">Bước 6: Xóa các Tài nguyên CloudWatch</h3>
+<p><strong>6.1 Xóa CloudWatch Alarms:</strong></p>
+<ol>
+<li>Điều hướng đến <strong>CloudWatch &gt; Alarms</strong></li>
+<li>Chọn alarms liên quan đến workshop</li>
+<li><strong>Actions</strong> &gt; <strong>Delete</strong></li>
+</ol>
+<p><strong>6.2 Xóa CloudWatch Dashboards:</strong></p>
+<ol>
+<li>Điều hướng đến <strong>CloudWatch &gt; Dashboards</strong></li>
+<li>Chọn dashboards đã tạo</li>
+<li><strong>Delete dashboard</strong></li>
+</ol>
+<p><strong>6.3 Xóa Log Groups:</strong></p>
+<ol>
+<li>Điều hướng đến <strong>CloudWatch &gt; Log groups</strong></li>
+<li>Chọn log groups liên quan (VPC Flow Logs, Lambda logs)</li>
+<li><strong>Actions</strong> &gt; <strong>Delete log group</strong></li>
+</ol>
+<p><strong>CLI Method:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># Xóa alarms</span>
+</span></span><span style="display:flex;"><span>aws cloudwatch delete-alarms --alarm-names <span style="color:#e6db74">&#34;HighBandwidthAlarm&#34;</span> <span style="color:#e6db74">&#34;VPCFlowLogAlarm&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Xóa log groups</span>
+</span></span><span style="display:flex;"><span>aws logs delete-log-group --log-group-name /aws/vpc/flowlogs
+</span></span><span style="display:flex;"><span>aws logs delete-log-group --log-group-name /aws/lambda/my-function
+</span></span></code></pre></div><p><strong>Phí tránh được:</strong> ~$0.50/GB/tháng cho log storage</p>
+<h3 id="bước-7-xóa-lambda-functions-nếu-đã-tạo">Bước 7: Xóa Lambda Functions (nếu đã tạo)</h3>
+<p><strong>7.1 Xóa Lambda Functions:</strong></p>
+<ol>
+<li>Điều hướng đến <strong>Lambda &gt; Functions</strong></li>
+<li>Chọn functions đã tạo trong workshop</li>
+<li><strong>Actions</strong> &gt; <strong>Delete</strong></li>
+<li>Xác nhận xóa</li>
+</ol>
+<p><strong>CLI Method:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># Liệt kê functions</span>
+</span></span><span style="display:flex;"><span>aws lambda list-functions --query <span style="color:#e6db74">&#39;Functions[*].FunctionName&#39;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Xóa function</span>
+</span></span><span style="display:flex;"><span>aws lambda delete-function --function-name bandwidth-auto-response
+</span></span></code></pre></div><h3 id="bước-8-xóa-network-acls-nếu-đã-sửa-đổi">Bước 8: Xóa Network ACLs (nếu đã sửa đổi)</h3>
+<p><strong>8.1 Reset Network ACLs:</strong>
+Nếu bạn đã sửa đổi network ACLs, reset về default:</p>
+<ol>
+<li>Điều hướng đến <strong>VPC &gt; Network ACLs</strong></li>
+<li>Chọn ACL đã sửa đổi</li>
+<li>Xóa các rules tùy chỉnh</li>
+<li>Chỉ giữ lại default rules</li>
+</ol>
+<h3 id="bước-9-xóa-subnets">Bước 9: Xóa Subnets</h3>
+<p><strong>9.1 Xóa tất cả Subnets:</strong></p>
+<ol>
+<li>Điều hướng đến <strong>VPC &gt; Subnets</strong></li>
+<li>Chọn tất cả subnets trong VPC workshop</li>
+<li><strong>Actions</strong> &gt; <strong>Delete subnet</strong></li>
+<li>Xác nhận xóa</li>
+</ol>
+<p><strong>CLI Method:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># Liệt kê subnets trong VPC</span>
+</span></span><span style="display:flex;"><span>aws ec2 describe-subnets --filters Name<span style="color:#f92672">=</span>vpc-id,Values<span style="color:#f92672">=</span>vpc-12345678
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Xóa subnet</span>
+</span></span><span style="display:flex;"><span>aws ec2 delete-subnet --subnet-id subnet-12345678
+</span></span></code></pre></div><h3 id="bước-10-xóa-route-tables">Bước 10: Xóa Route Tables</h3>
+<p><strong>10.1 Xóa Custom Route Tables:</strong></p>
+
+<div class="notices info" ><p><strong>Lưu ý</strong>: Không thể xóa main route table. Chỉ xóa các route tables tùy chỉnh.</p>
+</div>
+
+<ol>
+<li>Điều hướng đến <strong>VPC &gt; Route Tables</strong></li>
+<li>Chọn route tables tùy chỉnh (không phải main)</li>
+<li><strong>Actions</strong> &gt; <strong>Delete route table</strong></li>
+</ol>
+<p><strong>CLI Method:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># Liệt kê route tables không phải main</span>
+</span></span><span style="display:flex;"><span>aws ec2 describe-route-tables --filters Name<span style="color:#f92672">=</span>vpc-id,Values<span style="color:#f92672">=</span>vpc-12345678 --query <span style="color:#e6db74">&#39;RouteTables[?Associations[0].Main!=`true`].[RouteTableId]&#39;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Xóa route table</span>
+</span></span><span style="display:flex;"><span>aws ec2 delete-route-table --route-table-id rtb-12345678
+</span></span></code></pre></div><h3 id="bước-11-xóa-internet-gateway">Bước 11: Xóa Internet Gateway</h3>
+<p><strong>11.1 Detach và Delete IGW:</strong></p>
+<ol>
+<li>Điều hướng đến <strong>VPC &gt; Internet Gateways</strong></li>
+<li>Chọn IGW attached đến workshop VPC</li>
+<li><strong>Actions</strong> &gt; <strong>Detach from VPC</strong></li>
+<li>Sau khi detached, <strong>Actions</strong> &gt; <strong>Delete internet gateway</strong></li>
+</ol>
+<p><strong>CLI Method:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># Liệt kê IGWs</span>
+</span></span><span style="display:flex;"><span>aws ec2 describe-internet-gateways --filters Name<span style="color:#f92672">=</span>attachment.vpc-id,Values<span style="color:#f92672">=</span>vpc-12345678
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Detach IGW</span>
+</span></span><span style="display:flex;"><span>aws ec2 detach-internet-gateway --internet-gateway-id igw-12345678 --vpc-id vpc-12345678
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Xóa IGW</span>
+</span></span><span style="display:flex;"><span>aws ec2 delete-internet-gateway --internet-gateway-id igw-12345678
+</span></span></code></pre></div><h3 id="bước-12-xóa-vpc">Bước 12: Xóa VPC</h3>
+<p><strong>12.1 Final VPC Deletion:</strong></p>
+<p>Sau khi đã xóa tất cả tài nguyên phụ thuộc:</p>
+<ol>
+<li>Điều hướng đến <strong>VPC &gt; Your VPCs</strong></li>
+<li>Chọn workshop VPC</li>
+<li><strong>Actions</strong> &gt; <strong>Delete VPC</strong></li>
+<li>Xác nhận xóa</li>
+</ol>
+<p><strong>CLI Method:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># Xóa VPC</span>
+</span></span><span style="display:flex;"><span>aws ec2 delete-vpc --vpc-id vpc-12345678
+</span></span></code></pre></div><hr>
+<h2 id="xác-minh-dọn-dẹp-hoàn-tất">Xác minh Dọn dẹp Hoàn tất</h2>
+<h3 id="kiểm-tra-cuối-cùng">Kiểm tra Cuối cùng</h3>
+<ol>
+<li><strong>VPC Console</strong>: Xác minh không còn workshop VPC</li>
+<li><strong>EC2 Console</strong>: Xác minh không còn instances, security groups</li>
+<li><strong>CloudWatch</strong>: Xác minh không còn alarms, dashboards</li>
+<li><strong>Billing</strong>: Kiểm tra charges dự kiến giảm</li>
+</ol>
+<h3 id="lệnh-xác-minh-cli">Lệnh Xác minh CLI</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># Kiểm tra không còn VPC</span>
+</span></span><span style="display:flex;"><span>aws ec2 describe-vpcs --query <span style="color:#e6db74">&#39;Vpcs[?Tags[?Key==`Name` &amp;&amp; contains(Value, `Workshop`)]]&#39;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Kiểm tra không còn running instances</span>
+</span></span><span style="display:flex;"><span>aws ec2 describe-instances --filters Name<span style="color:#f92672">=</span>instance-state-name,Values<span style="color:#f92672">=</span>running --query <span style="color:#e6db74">&#39;Reservations[*].Instances[*].[InstanceId,Tags[?Key==`Name`].Value]&#39;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Kiểm tra CloudWatch alarms</span>
+</span></span><span style="display:flex;"><span>aws cloudwatch describe-alarms --query <span style="color:#e6db74">&#39;MetricAlarms[?contains(AlarmName, `VPC`) || contains(AlarmName, `Bandwidth`)].AlarmName&#39;</span>
+</span></span></code></pre></div><hr>
+<h2 id="tóm-tắt-chi-phí-tránh-được">Tóm tắt Chi phí Tránh được</h2>
+<p>Sau khi hoàn thành cleanup:</p>
+<p>✅ <strong>EC2 Instances</strong>: $0.10-0.50/giờ tiết kiệm được<br>
+✅ <strong>NAT Gateway</strong>: $0.045/giờ + data processing tiết kiệm được<br>
+✅ <strong>VPC Endpoints</strong>: $0.01/giờ mỗi endpoint tiết kiệm được<br>
+✅ <strong>CloudWatch Logs</strong>: $0.50/GB/tháng tiết kiệm được<br>
+✅ <strong>Elastic IPs</strong>: $0.005/giờ tiết kiệm được</p>
+<p><strong>Tổng ước tính tiết kiệm</strong>: $50-200/tháng tùy thuộc vào cấu hình</p>
+
+<div class="notices tip" ><p><strong>Mẹo</strong>: Thiết lập billing alerts để theo dõi các charges không mong muốn trong tương lai!</p>
+</div>
+
+<hr>
+<p>Chúc mừng! Bạn đã hoàn thành việc dọn dẹp tài nguyên AWS Workshop một cách an toàn và tiết kiệm chi phí.</p>
+<ol start="2">
+<li>
+<p><strong>Xóa các Log Groups tùy chỉnh</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># Xóa log groups của VPC Flow Logs</span>
+</span></span><span style="display:flex;"><span>aws logs delete-log-group --log-group-name VPC-FlowLogs-Workshop
+</span></span></code></pre></div></li>
+<li>
+<p><strong>Dọn dẹp Metric Filters</strong></p>
+<ul>
+<li>Xóa tất cả metric filters tùy chỉnh đã tạo trong workshop</li>
+</ul>
+</li>
+</ol>
+<h3 id="bước-3-xóa-vpc-endpoints-1">Bước 3: Xóa VPC Endpoints</h3>
+<ol>
+<li>
+<p><strong>Xóa Interface Endpoints</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># Liệt kê các VPC endpoints</span>
+</span></span><span style="display:flex;"><span>aws ec2 describe-vpc-endpoints --filters <span style="color:#e6db74">&#34;Name=vpc-id,Values=vpc-xxxxxxxxx&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Xóa từng endpoint</span>
+</span></span><span style="display:flex;"><span>aws ec2 delete-vpc-endpoint --vpc-endpoint-id vpce-xxxxxxxxx
+</span></span></code></pre></div></li>
+<li>
+<p><strong>Xác nhận việc Xóa Endpoint</strong></p>
+<ul>
+<li>Chờ tất cả endpoints được xóa hoàn toàn trước khi tiếp tục</li>
+</ul>
+</li>
+</ol>
+<h3 id="bước-4-kết-thúc-các-tài-nguyên-ec2">Bước 4: Kết thúc các Tài nguyên EC2</h3>
+<ol>
+<li>
+<p><strong>Kết thúc các EC2 Instances</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># Tìm các instances của workshop</span>
+</span></span><span style="display:flex;"><span>aws ec2 describe-instances --filters <span style="color:#e6db74">&#34;Name=tag:Project,Values=Workshop-VPC&#34;</span> --query <span style="color:#e6db74">&#39;Reservations[].Instances[].InstanceId&#39;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Kết thúc instances</span>
+</span></span><span style="display:flex;"><span>aws ec2 terminate-instances --instance-ids i-xxxxxxxxx i-yyyyyyyyy
+</span></span></code></pre></div></li>
+<li>
+<p><strong>Chờ Instance Kết thúc</strong></p>
+<ul>
+<li>Đảm bảo tất cả instances đã được kết thúc hoàn toàn trước khi tiếp tục</li>
+</ul>
+</li>
+</ol>
+<h3 id="bước-5-xóa-hạ-tầng-mạng">Bước 5: Xóa Hạ tầng Mạng</h3>
+<ol>
+<li>
+<p><strong>Xóa NAT Gateways</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># Tìm NAT Gateways</span>
+</span></span><span style="display:flex;"><span>aws ec2 describe-nat-gateways --filter <span style="color:#e6db74">&#34;Name=vpc-id,Values=vpc-xxxxxxxxx&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Xóa NAT Gateways</span>
+</span></span><span style="display:flex;"><span>aws ec2 delete-nat-gateway --nat-gateway-id nat-xxxxxxxxx
+</span></span></code></pre></div></li>
+<li>
+<p><strong>Giải phóng Elastic IPs</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># Tìm EIPs liên quan đến workshop</span>
+</span></span><span style="display:flex;"><span>aws ec2 describe-addresses --filters <span style="color:#e6db74">&#34;Name=tag:Project,Values=Workshop-VPC&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Giải phóng EIPs</span>
+</span></span><span style="display:flex;"><span>aws ec2 release-address --allocation-id eipalloc-xxxxxxxxx
+</span></span></code></pre></div></li>
+<li>
+<p><strong>Chờ NAT Gateway được Xóa</strong></p>
+<ul>
+<li>NAT Gateways cần vài phút để xóa hoàn toàn</li>
+</ul>
+</li>
+</ol>
+<h3 id="bước-6-dọn-dẹp-các-thành-phần-vpc">Bước 6: Dọn dẹp các Thành phần VPC</h3>
+<ol>
+<li>
+<p><strong>Xóa Subnets</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># Liệt kê các subnets của workshop</span>
+</span></span><span style="display:flex;"><span>aws ec2 describe-subnets --filters <span style="color:#e6db74">&#34;Name=vpc-id,Values=vpc-xxxxxxxxx&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Xóa từng subnet</span>
+</span></span><span style="display:flex;"><span>aws ec2 delete-subnet --subnet-id subnet-xxxxxxxxx
+</span></span></code></pre></div></li>
+<li>
+<p><strong>Xóa Route Tables</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># Tìm route tables tùy chỉnh (loại trừ main route table)</span>
+</span></span><span style="display:flex;"><span>aws ec2 describe-route-tables --filters <span style="color:#e6db74">&#34;Name=vpc-id,Values=vpc-xxxxxxxxx&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Xóa route tables tùy chỉnh</span>
+</span></span><span style="display:flex;"><span>aws ec2 delete-route-table --route-table-id rtb-xxxxxxxxx
+</span></span></code></pre></div></li>
+<li>
+<p><strong>Tách và Xóa Internet Gateway</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># Tìm Internet Gateway</span>
+</span></span><span style="display:flex;"><span>aws ec2 describe-internet-gateways --filters <span style="color:#e6db74">&#34;Name=attachment.vpc-id,Values=vpc-xxxxxxxxx&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Tách khỏi VPC</span>
+</span></span><span style="display:flex;"><span>aws ec2 detach-internet-gateway --internet-gateway-id igw-xxxxxxxxx --vpc-id vpc-xxxxxxxxx
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Xóa Internet Gateway</span>
+</span></span><span style="display:flex;"><span>aws ec2 delete-internet-gateway --internet-gateway-id igw-xxxxxxxxx
+</span></span></code></pre></div></li>
+</ol>
+<h3 id="bước-7-xóa-vpc">Bước 7: Xóa VPC</h3>
+<ol>
+<li>
+<p><strong>Xóa Security Groups</strong> (trừ default)</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># Tìm security groups tùy chỉnh</span>
+</span></span><span style="display:flex;"><span>aws ec2 describe-security-groups --filters <span style="color:#e6db74">&#34;Name=vpc-id,Values=vpc-xxxxxxxxx&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Xóa security groups tùy chỉnh</span>
+</span></span><span style="display:flex;"><span>aws ec2 delete-security-group --group-id sg-xxxxxxxxx
+</span></span></code></pre></div></li>
+<li>
+<p><strong>Xóa VPC</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># Cuối cùng xóa VPC</span>
+</span></span><span style="display:flex;"><span>aws ec2 delete-vpc --vpc-id vpc-xxxxxxxxx
+</span></span></code></pre></div></li>
+</ol>
+<h3 id="bước-8-dọn-dẹp-quản-lý-chi-phí">Bước 8: Dọn dẹp Quản lý Chi phí</h3>
+<ol>
+<li>
+<p><strong>Xóa AWS Budgets</strong></p>
+<ul>
+<li>Điều hướng đến AWS Budgets Console</li>
+<li>Xóa: <code>VPC-Infrastructure-Monthly</code>, các budget theo thành phần</li>
+</ul>
+</li>
+<li>
+<p><strong>Xóa SNS Topics</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># Xóa các SNS topics của workshop</span>
+</span></span><span style="display:flex;"><span>aws sns delete-topic --topic-arn arn:aws:sns:region:account:VPC-Security-Alerts
+</span></span><span style="display:flex;"><span>aws sns delete-topic --topic-arn arn:aws:sns:region:account:cost-optimization
+</span></span></code></pre></div></li>
+<li>
+<p><strong>Dọn dẹp Cost Allocation Tags</strong></p>
+<ul>
+<li>Xóa các tags dành riêng cho workshop khỏi cài đặt cost allocation</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h3 id="xác-minh-cuối-cùng">Xác minh Cuối cùng</h3>
+<h3 id="-danh-sách-kiểm-tra-dọn-dẹp">✅ Danh sách Kiểm tra Dọn dẹp</h3>
+<ul>
+<li><input disabled="" type="checkbox"> Tất cả hàm Lambda đã được xóa</li>
+<li><input disabled="" type="checkbox"> Tất cả quy tắc EventBridge đã được xóa</li>
+<li><input disabled="" type="checkbox"> Tất cả cảnh báo CloudWatch đã được xóa</li>
+<li><input disabled="" type="checkbox"> Tất cả VPC endpoints đã được xóa</li>
+<li><input disabled="" type="checkbox"> Tất cả EC2 instances đã được kết thúc</li>
+<li><input disabled="" type="checkbox"> Tất cả NAT Gateways đã được xóa</li>
+<li><input disabled="" type="checkbox"> Tất cả Elastic IPs đã được giải phóng</li>
+<li><input disabled="" type="checkbox"> Tất cả subnets đã được xóa</li>
+<li><input disabled="" type="checkbox"> Tất cả route tables đã được xóa (trừ main)</li>
+<li><input disabled="" type="checkbox"> Internet Gateway đã được tách và xóa</li>
+<li><input disabled="" type="checkbox"> Tất cả security groups đã được xóa (trừ default)</li>
+<li><input disabled="" type="checkbox"> VPC đã được xóa</li>
+<li><input disabled="" type="checkbox"> Tất cả budgets đã được xóa</li>
+<li><input disabled="" type="checkbox"> Tất cả SNS topics đã được xóa</li>
+</ul>
+<h3 id="xác-minh-không-có-chi-phí-phát-sinh">Xác minh Không có Chi phí Phát sinh</h3>
+<ol>
+<li>
+<p><strong>Kiểm tra AWS Billing Dashboard</strong></p>
+<ul>
+<li>Xác minh không có chi phí phát sinh cho các tài nguyên đã xóa</li>
+<li>Giám sát trong 24-48 giờ sau khi dọn dẹp</li>
+</ul>
+</li>
+<li>
+<p><strong>Xem lại Cost Explorer</strong></p>
+<ul>
+<li>Xác nhận xu hướng chi phí cho thấy tác động của việc xóa tài nguyên</li>
+<li>Đảm bảo không có chi phí bất ngờ</li>
+</ul>
+</li>
+</ol>
+
+<div class="notices tip" ><p><strong>Mẹo</strong>: Thiết lập cảnh báo billing để thông báo nếu có chi phí bất ngờ phát sinh sau khi dọn dẹp.</p>
+</div>
+
+<hr>
+<h3 id="tài-liệu-tham-khảo">Tài liệu Tham khảo</h3>
+<ul>
+<li><a href="https://docs.aws.amazon.com/vpc/latest/userguide/working-with-vpcs.html#VPC_Deleting">Xóa VPC và các thành phần của nó</a></li>
+<li><a href="https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/">Quản lý chi phí AWS</a></li>
+<li><a href="https://docs.aws.amazon.com/cli/latest/reference/">AWS CLI Reference</a></li>
+</ul>
+<h3 id="hoàn-thành-dọn-dẹp">Hoàn thành Dọn dẹp</h3>
+<p>Sau khi hoàn thành tất cả các bước trên, bạn đã dọn dẹp thành công tất cả tài nguyên được tạo trong workshop này. Hãy đảm bảo kiểm tra AWS Billing Dashboard trong vài ngày tới để xác nhận không có chi phí phát sinh bất ngờ.</p>
+<p><strong>Chúc mừng bạn đã hoàn thành thành công AWS VPC Workshop!</strong> 🎉</p>
+
+
+
+
+
+<footer class=" footline" >
+	
+</footer>
+
+        
+        </div> 
+        
+
+      </div>
+
+    <div id="navigation">
+        
+        
+        
+        
+            
+            
+                
+                    
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                        
+                        
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+        
+        
+
+
+	 
+	 
+		
+			<a class="nav nav-prev" href="/vi/6-summary/" title="Tóm tắt Workshop"> <i class="fa fa-chevron-left"></i></a>
+		
+		
+			<a class="nav nav-next" href="/vi/1-vpc-setup/" title="Thiết lập và Cấu hình VPC" style="margin-right: 0px;"><i class="fa fa-chevron-right"></i></a>
+		
+	
+    </div>
+
+    </section>
+    
+    <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
+      <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
+    </div>
+    <script src="/js/clipboard.min.js?1754747809"></script>
+    <script src="/js/perfect-scrollbar.min.js?1754747809"></script>
+    <script src="/js/perfect-scrollbar.jquery.min.js?1754747809"></script>
+    <script src="/js/jquery.sticky.js?1754747809"></script>
+    <script src="/js/featherlight.min.js?1754747809"></script>
+    <script src="/js/highlight.pack.js?1754747809"></script>
+    <script>hljs.initHighlightingOnLoad();</script>
+    <script src="/js/modernizr.custom-3.6.0.js?1754747809"></script>
+    <script src="/js/learn.js?1754747809"></script>
+    <script src="/js/hugo-learn.js?1754747809"></script>
+
+    <link href="/mermaid/mermaid.css?1754747809" rel="stylesheet" />
+    <script src="/mermaid/mermaid.js?1754747809"></script>
+    <script>
+        mermaid.initialize({ startOnLoad: true });
+    </script>
+    <script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+
+  ga('create', 'UA-158079754-2', 'auto');
+  ga('send', 'pageview');
+
+</script>
+  </body>
+</html>

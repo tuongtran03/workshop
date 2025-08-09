@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Tối ưu hóa Routing và Transit Gateway on AWS VPC Workshop - Tối ưu hóa Network và Quản lý Chi phí</title>
+    <link>//localhost:1313/vi/3-routing-optimization/</link>
+    <description>Recent content in Tối ưu hóa Routing và Transit Gateway on AWS VPC Workshop - Tối ưu hóa Network và Quản lý Chi phí</description>
+    <generator>Hugo</generator>
+    <language>vi</language>
+    <lastBuildDate></lastBuildDate>
+    <atom:link href="//localhost:1313/vi/3-routing-optimization/index.xml" rel="self" type="application/rss+xml" />
+  </channel>
+</rss>
