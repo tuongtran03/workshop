@@ -2,132 +2,132 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>//localhost:1313/vi/1-vpc-setup/</loc>
+    <loc>http://localhost:1313/workshop/vi/1-vpc-setup/</loc>
     <lastmod>2024-01-01T10:00:00+07:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
-                href="//localhost:1313/1-vpc-setup/"
+                href="http://localhost:1313/workshop/1-vpc-setup/"
                 />
     <xhtml:link
                 rel="alternate"
                 hreflang="vi"
-                href="//localhost:1313/vi/1-vpc-setup/"
+                href="http://localhost:1313/workshop/vi/1-vpc-setup/"
                 />
   </url><url>
-    <loc>//localhost:1313/vi/2-flow-logs/</loc>
+    <loc>http://localhost:1313/workshop/vi/2-flow-logs/</loc>
     <lastmod>2024-01-01T10:00:00+07:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
-                href="//localhost:1313/2-flow-logs/"
+                href="http://localhost:1313/workshop/2-flow-logs/"
                 />
     <xhtml:link
                 rel="alternate"
                 hreflang="vi"
-                href="//localhost:1313/vi/2-flow-logs/"
+                href="http://localhost:1313/workshop/vi/2-flow-logs/"
                 />
   </url><url>
-    <loc>//localhost:1313/vi/3-routing-optimization/</loc>
+    <loc>http://localhost:1313/workshop/vi/3-routing-optimization/</loc>
     <lastmod>2024-01-01T10:00:00+07:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
-                href="//localhost:1313/3-routing-optimization/"
+                href="http://localhost:1313/workshop/3-routing-optimization/"
                 />
     <xhtml:link
                 rel="alternate"
                 hreflang="vi"
-                href="//localhost:1313/vi/3-routing-optimization/"
+                href="http://localhost:1313/workshop/vi/3-routing-optimization/"
                 />
   </url><url>
-    <loc>//localhost:1313/vi/4-bandwidth-monitoring/</loc>
+    <loc>http://localhost:1313/workshop/vi/4-bandwidth-monitoring/</loc>
     <lastmod>2024-01-01T10:00:00+07:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
-                href="//localhost:1313/4-bandwidth-monitoring/"
+                href="http://localhost:1313/workshop/4-bandwidth-monitoring/"
                 />
     <xhtml:link
                 rel="alternate"
                 hreflang="vi"
-                href="//localhost:1313/vi/4-bandwidth-monitoring/"
+                href="http://localhost:1313/workshop/vi/4-bandwidth-monitoring/"
                 />
   </url><url>
-    <loc>//localhost:1313/vi/5-cost-modeling/</loc>
+    <loc>http://localhost:1313/workshop/vi/5-cost-modeling/</loc>
     <lastmod>2024-01-01T10:00:00+07:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
-                href="//localhost:1313/5-cost-modeling/"
+                href="http://localhost:1313/workshop/5-cost-modeling/"
                 />
     <xhtml:link
                 rel="alternate"
                 hreflang="vi"
-                href="//localhost:1313/vi/5-cost-modeling/"
+                href="http://localhost:1313/workshop/vi/5-cost-modeling/"
                 />
   </url><url>
-    <loc>//localhost:1313/vi/6-summary/</loc>
+    <loc>http://localhost:1313/workshop/vi/6-summary/</loc>
     <lastmod>2024-01-01T10:00:00+07:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
-                href="//localhost:1313/6-summary/"
+                href="http://localhost:1313/workshop/6-summary/"
                 />
     <xhtml:link
                 rel="alternate"
                 hreflang="vi"
-                href="//localhost:1313/vi/6-summary/"
+                href="http://localhost:1313/workshop/vi/6-summary/"
                 />
   </url><url>
-    <loc>//localhost:1313/vi/7-clean-up/</loc>
+    <loc>http://localhost:1313/workshop/vi/7-clean-up/</loc>
     <lastmod>2024-01-01T10:00:00+07:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
-                href="//localhost:1313/7-clean-up/"
+                href="http://localhost:1313/workshop/7-clean-up/"
                 />
     <xhtml:link
                 rel="alternate"
                 hreflang="vi"
-                href="//localhost:1313/vi/7-clean-up/"
+                href="http://localhost:1313/workshop/vi/7-clean-up/"
                 />
   </url><url>
-    <loc>//localhost:1313/vi/</loc>
+    <loc>http://localhost:1313/workshop/vi/</loc>
     <lastmod>2024-01-01T10:00:00+07:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
-                href="//localhost:1313/"
+                href="http://localhost:1313/workshop/"
                 />
     <xhtml:link
                 rel="alternate"
                 hreflang="vi"
-                href="//localhost:1313/vi/"
+                href="http://localhost:1313/workshop/vi/"
                 />
   </url><url>
-    <loc>//localhost:1313/vi/categories/</loc>
+    <loc>http://localhost:1313/workshop/vi/categories/</loc>
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
-                href="//localhost:1313/categories/"
+                href="http://localhost:1313/workshop/categories/"
                 />
     <xhtml:link
                 rel="alternate"
                 hreflang="vi"
-                href="//localhost:1313/vi/categories/"
+                href="http://localhost:1313/workshop/vi/categories/"
                 />
   </url><url>
-    <loc>//localhost:1313/vi/tags/</loc>
+    <loc>http://localhost:1313/workshop/vi/tags/</loc>
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
-                href="//localhost:1313/tags/"
+                href="http://localhost:1313/workshop/tags/"
                 />
     <xhtml:link
                 rel="alternate"
                 hreflang="vi"
-                href="//localhost:1313/vi/tags/"
+                href="http://localhost:1313/workshop/vi/tags/"
                 />
   </url>
 </urlset>

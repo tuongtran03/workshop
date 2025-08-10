@@ -12,9 +12,8 @@ Chúc mừng! Bạn đã hoàn thành thành công AWS VPC Workshop về Tối �
 
 ### Những gì bạn đã hoàn thành
 
-Trong suốt workshop này, bạn đã xây dựng hạ tầng VPC toàn diện, sẵn sàng cho production với khả năng giám sát nâng cao và tối ưu hóa chi phí:
+Trong suốt workshop này, bạn đã xây dựng hạ tầng VPC toàn diện, sẵn sàng cho production với khả năng giám sát nâng cao và tối ưu hóa chi phí
 
-![Tóm tắt Kiến trúc Workshop](/images/summary/final-architecture.png?featherlight=false&width=90pc)
 
 ### 🎯 **Module 1: Thiết lập và Cấu hình VPC**
 ✅ **Đã tạo**: VPC sẵn sàng cho production với thiết kế multi-AZ  
