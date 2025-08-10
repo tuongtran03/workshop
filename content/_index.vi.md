@@ -32,7 +32,7 @@ Workshop này minh họa thiết lập VPC sẵn sàng cho production với:
 - VPC Flow Logs cho giám sát mạng
 - Chiến lược tối ưu hóa chi phí
 
-![VPC Architecture](/images/vpc-workshop-architecture.png?featherlight=false&width=90pc)
+
 
 {{% notice info%}}
 **Thời gian ước tính**: 2-3 giờ  

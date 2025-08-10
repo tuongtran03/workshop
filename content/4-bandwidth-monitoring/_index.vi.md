@@ -584,33 +584,33 @@ Trước khi chuyển sang module tiếp theo, đảm bảo bạn có:
 
 ### Performance Benchmarks
 
-**Before Optimization:**
-- Average Latency: 50ms between AZs
-- Peak Throughput: 1 Gbps per instance
-- Network Availability: 99.5%
-- Manual scaling response time: 15+ minutes
+**Trước khi Tối ưu hóa:**
+- Độ trễ Trung bình: 50ms giữa các AZ
+- Thông lượng Đỉnh: 1 Gbps mỗi instance
+- Tính sẵn sàng của Mạng: 99.5%
+- Thời gian phản hồi scaling thủ công: 15+ phút
 
-**After Optimization:**
-- Average Latency: 25ms between AZs
-- Peak Throughput: 10+ Gbps per instance
-- Network Availability: 99.95%
-- Automated scaling response: < 2 minutes
+**Sau khi Tối ưu hóa:**
+- Độ trễ Trung bình: 25ms giữa các AZ
+- Thông lượng Đỉnh: 10+ Gbps mỗi instance
+- Tính sẵn sàng của Mạng: 99.95%
+- Phản hồi scaling tự động: < 2 phút
 
-### Troubleshooting Performance Issues
+### Xử lý Sự cố Hiệu suất
 
-**High Latency:**
-- Check placement group configuration
-- Verify enhanced networking is enabled
-- Analyze routing paths
-- Consider instance types with better networking
+**Độ trễ Cao:**
+- Kiểm tra cấu hình placement group
+- Xác minh enhanced networking đã được kích hoạt
+- Phân tích các đường routing
+- Xem xét các loại instance có khả năng mạng tốt hơn
 
-**Low Throughput:**
-- Verify SR-IOV driver installation
-- Check for bandwidth limitations
-- Analyze network bottlenecks
-- Consider network-optimized instances
+**Thông lượng Thấp:**
+- Xác minh cài đặt driver SR-IOV
+- Kiểm tra các giới hạn băng thông
+- Phân tích các điểm nghẽn mạng
+- Xem xét các instance tối ưu cho mạng
 
-**Packet Loss:**
+**Mất gói tin:**
 - Monitor instance CPU utilization
 - Check security group rules
 - Analyze NACLs

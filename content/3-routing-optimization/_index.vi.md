@@ -20,15 +20,15 @@ Khi kết thúc module này, bạn sẽ có thể:
 - Monitoring và troubleshooting routing issues
 
 ### Tổng quan Kiến trúc Transit Gateway
-Chúng ta sẽ tạo hub-and-spoke architecture với intelligent routing:
+Chúng ta sẽ tạo kiến trúc hub-and-spoke với routing thông minh:
 
 **Các thành phần chúng ta sẽ triển khai:**
-- **Transit Gateway**: Central routing hub
-- **Route Tables**: Segmented routing policies  
-- **VPC Attachments**: Optimized VPC connections
-- **VPN Connections**: Hybrid cloud connectivity
-- **Direct Connect Gateway**: Dedicated network connections
-- **Peering Connections**: Cross-region connectivity
+- **Transit Gateway**: Trung tâm định tuyến
+- **Route Tables**: Chính sách định tuyến phân đoạn  
+- **VPC Attachments**: Kết nối VPC được tối ưu hóa
+- **VPN Connections**: Kết nối đám mây lai
+- **Direct Connect Gateway**: Kết nối mạng chuyên dụng
+- **Peering Connections**: Kết nối giữa các vùng
 
 ### Điều kiện tiên quyết
 - Hoàn thành Module 1-2
@@ -367,19 +367,19 @@ Route Tables:
 
 ### Troubleshooting
 
-**Routing Issues:**
+**Các vấn đề về Routing:**
 - Verify route table associations
 - Check route propagation settings  
 - Confirm security group rules
 - Validate CIDR block overlaps
 
-**Performance Problems:**
+**Các vấn đề về Hiệu suất:**
 - Monitor Transit Gateway metrics
 - Analyze traffic patterns
 - Check for routing loops
 - Verify bandwidth limitations
 
-**Connectivity Problems:**
+**Các vấn đề về Kết nối:**
 - Test with simple ping/telnet
 - Use VPC Flow Logs để analyze traffic
 - Check NACLs và security groups
